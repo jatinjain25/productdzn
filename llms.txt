@@ -1,0 +1,20 @@
+# productdzn
+
+> productdzn (productdzn.com) runs one online course, AI Product Design: a 90-day, self-paced course that teaches product, UI and UX designers to design and build AI products. It goes from a product problem through research, UX, UI and AI interaction design to a coded prototype with a real model, a case study and a published portfolio.
+
+## The course
+- Name: AI Product Design
+- Length: 90 days in six phases, about a lesson a day; 18 modules, 103 short video lessons, about 9 hours of video
+- Format: online, self-paced video lessons, no live classes; every lesson ends with something the learner makes
+- Level: beginner to intermediate; working designers can skip Phase 1 after a five-question check
+- Prerequisites: no coding needed; a laptop and a Figma account
+- Who it is for: product designers, UI and UX designers, people moving into product design, and developers and founders who design their own products
+- Outcomes: an AI workflow designed in Figma, a coded prototype on a live link, a before-and-after case study, a published portfolio and a certificate
+- Free: 28 lessons, no card needed
+- Price: $499 once, lifetime access; refunds within 2 days of payment
+
+## Pages
+- [Home](https://productdzn.com/): why the course exists, the salary math with sources, a 90-day planner, price and questions
+- [Course](https://productdzn.com/course.html): the 90-day plan, who it is for, live examples of the AI patterns taught, skills from real job posts, reviews
+- [Curriculum](https://productdzn.com/curriculum.html): every phase, module and lesson; free lessons play on the page
+- [AI toolkit](https://productdzn.com/toolkit.html): Claude skills and prompts for product design work, six of them free to download

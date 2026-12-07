@@ -1,0 +1,541 @@
+// productdzn: interactions.
+// Command menu (⌘K), lesson player, plan builder, AI pattern demos, curriculum and toolkit filters, inspect mode.
+// Component behaviour follows Glaze from design.how (MIT): roving radios, one open disclosure, toasts that confirm.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  root.classList.remove("no-js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  if (!isMac) $$("[data-mod]").forEach((k) => (k.textContent = "Ctrl"));
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const norm = (s) => String(s ?? "").toLowerCase();
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const typing = (el) => !!el && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "SELECT" ||
+    (el.tagName === "INPUT" && !["checkbox", "radio", "button", "submit"].includes(el.type)));
+  const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+
+  // ---------- toast ----------
+  const toastEl = $("[data-toast]");
+  let toastT;
+  const toast = (msg, ok = true) => {
+    if (!toastEl) return;
+    toastEl.innerHTML = (ok ? CHECK : "") + `<span>${esc(msg)}</span>`;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove("show"), 2400);
+  };
+  const copy = async (text, done) => {
+    try { await navigator.clipboard.writeText(text); toast(done); }
+    catch { toast("Couldn't copy. Select the text instead.", false); }
+  };
+
+  // ---------- nav ----------
+  const navEl = $("[data-nav]");
+  const onScroll = () => navEl?.classList.toggle("is-scrolled", scrollY > 4);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  const menuBtn = $("[data-menu]");
+  const menu = $("#menu");
+  const setMenu = (open) => { if (!menu) return; menu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
+  menuBtn?.addEventListener("click", () => setMenu(menu.hidden));
+  menu?.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+
+  // ---------- disclosures ----------
+  // FAQ keeps one answer open.
+  $$(".faq").forEach((f) => f.addEventListener("toggle", (e) => {
+    if (e.target.open) $$("details", f).forEach((d) => d !== e.target && (d.open = false));
+  }, true));
+  // A hash that points inside a closed <details> (a module, a lesson, an answer) opens it.
+  const openHash = () => {
+    const h = location.hash;
+    if (!h || h.length < 2) return;
+    let el;
+    try { el = document.querySelector(h); } catch { return; }
+    if (!el) return;
+    let d = el.tagName === "DETAILS" ? el : el.closest("details");
+    if (!d) return;
+    while (d) { d.open = true; d = d.parentElement?.closest("details"); }
+    if (el.classList.contains("lrow")) { el.classList.remove("is-hit"); void el.offsetWidth; el.classList.add("is-hit"); }
+    requestAnimationFrame(() => el.scrollIntoView({ block: el.classList.contains("lrow") ? "center" : "start" }));
+  };
+  openHash();
+  addEventListener("hashchange", openHash);
+
+  // ---------- radios (segmented controls) ----------
+  const radios = (group, onPick) => {
+    const bs = $$('[role="radio"]', group);
+    const pick = (b, focus) => {
+      bs.forEach((x) => { const on = x === b; x.setAttribute("aria-checked", String(on)); x.tabIndex = on ? 0 : -1; });
+      if (focus) b.focus();
+      onPick(b);
+    };
+    group.addEventListener("click", (e) => { const b = e.target.closest('[role="radio"]'); if (b) pick(b); });
+    group.addEventListener("keydown", (e) => {
+      const i = bs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      pick(bs[(i + step + bs.length) % bs.length], true);
+    });
+    return { buttons: bs, pick };
+  };
+
+  // ---------- lessons: player dialog and inline video ----------
+  const VIDEO_ORIGIN = "https://driubgkasgsqtezm.public.blob.vercel-storage.com";
+  const vurl = (p) => (p && p.startsWith("/videos/") ? VIDEO_ORIGIN + p : p);
+  const LESSONS = JSON.parse($("#lesson-data")?.textContent || "{}");
+  const toSec = (t) => String(t).split(":").reduce((a, n) => a * 60 + Number(n), 0);
+  const chapterList = (l, onPick) => {
+    const ul = document.createElement("ul");
+    ul.className = "chapters";
+    (l.chapters || []).forEach((c) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = `<span class="t">${esc(c.at)}</span><span>${esc(c.title)}</span>`;
+      b.addEventListener("click", () => onPick(toSec(c.at)));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    return ul;
+  };
+  const player = $("dialog.player");
+  const openLesson = (id) => {
+    const l = LESSONS[id];
+    if (!l || !player) return false;
+    const v = $("video", player);
+    v.src = vurl(l.src);
+    v.poster = vurl(l.poster);
+    $("[data-p-title]", player).textContent = l.title;
+    $("[data-p-meta]", player).textContent = `Lesson ${id} · ${l.module} · ${l.duration}`;
+    $("[data-p-chapters]", player).replaceChildren(chapterList(l, (t) => { v.currentTime = t; v.play().catch(() => {}); }));
+    player.showModal();
+    v.play().catch(() => {});
+    return true;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lesson]");
+    if (b && openLesson(b.dataset.lesson)) e.preventDefault();
+  });
+  if (player) {
+    $("[data-close]", player)?.addEventListener("click", () => player.close());
+    player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
+    player.addEventListener("close", () => { const v = $("video", player); v.pause(); v.removeAttribute("src"); v.load(); });
+  }
+  $$("[data-inline-lesson]").forEach((frame) => {
+    const l = LESSONS[frame.dataset.inlineLesson];
+    if (!l) return;
+    const img = $("img", frame);
+    if (img) img.src = vurl(l.poster);
+    $(".big-play", frame)?.addEventListener("click", () => {
+      const v = document.createElement("video");
+      Object.assign(v, { controls: true, playsInline: true, poster: vurl(l.poster), src: vurl(l.src) });
+      frame.replaceChildren(v);
+      v.play().catch(() => {});
+    });
+  });
+
+  // ---------- command menu (⌘K) ----------
+  const cmdk = $("dialog.cmdk");
+  const cin = cmdk && $("[data-cmdk-input]", cmdk);
+  const clist = cmdk && $("[data-cmdk-list]", cmdk);
+  const ccount = cmdk && $("[data-cmdk-count]", cmdk);
+  let INDEX = null;
+  let items = [];
+  let sel = 0;
+  const loadIndex = async () => {
+    if (INDEX) return INDEX;
+    try { INDEX = await (await fetch("assets/search.json")).json(); }
+    catch { INDEX = { pages: [], modules: [], lessons: [], kit: [] }; }
+    return INDEX;
+  };
+  const score = (q, fields) => {
+    let s = 0;
+    for (const w of q) {
+      let hit = 0;
+      for (const [txt, wt] of fields) {
+        const t = norm(txt);
+        const i = t.indexOf(w);
+        if (i >= 0) hit = Math.max(hit, wt * (i === 0 || /[\s(.,:-]/.test(t[i - 1]) ? 2 : 1));
+      }
+      if (!hit) return 0;
+      s += hit;
+    }
+    return s;
+  };
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hl = (text, q) => {
+    if (!q.length) return esc(text);
+    const re = new RegExp(`(${q.filter((w) => w.length > 1).map(reEsc).join("|") || "$^"})`, "gi");
+    return String(text).split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join("");
+  };
+  const top = (arr, q, fields, n) => arr.map((x) => [score(q, fields(x)), x]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(([, x]) => x);
+  const kitGrid = $("[data-kit-grid]");
+  const act = (it) => {
+    if (!it) return;
+    if (it.kind === "lesson" && it.x.f && LESSONS[it.x.id]) { cmdk.close(); openLesson(it.x.id); return; }
+    if (it.kind === "kit" && kitGrid) { cmdk.close(); openKit?.(it.x.s); return; }
+    cmdk.close();
+    location.href = it.href;
+  };
+  const renderCmdk = () => {
+    const raw = cin.value.trim();
+    const q = norm(raw).split(/\s+/).filter(Boolean);
+    const I = INDEX;
+    const groups = [];
+    const lessonHref = (l) => `curriculum.html#lesson-${l.id.replace(".", "-")}`;
+    if (!q.length) {
+      groups.push(["Go to", I.pages.slice(0, 5).map((x) => ({ kind: "page", x, href: x.u }))]);
+      groups.push(["Free lessons to start with", I.lessons.filter((l) => l.f).filter((_, i) => [0, 7, 19, 20].includes(i)).map((x) => ({ kind: "lesson", x, href: lessonHref(x) }))]);
+    } else {
+      groups.push(["Pages", top(I.pages, q, (x) => [[x.t, 3], [x.s, 1]], 4).map((x) => ({ kind: "page", x, href: x.u }))]);
+      groups.push(["Modules", top(I.modules, q, (x) => [[x.t, 3], [`module ${x.n}`, 3]], 4).map((x) => ({ kind: "module", x, href: `curriculum.html#module-${x.n}` }))]);
+      groups.push(["Lessons", top(I.lessons, q, (x) => [[x.t, 3], [x.id, 3], [x.c, 1], [x.m, 1]], 8).map((x) => ({ kind: "lesson", x, href: lessonHref(x) }))]);
+      groups.push(["Toolkit", top(I.kit, q, (x) => [[x.t, 3], [x.l, 1], [x.g, 1]], 5).map((x) => ({ kind: "kit", x, href: `toolkit.html#tool-${x.s}` }))]);
+    }
+    items = [];
+    let html = "";
+    for (const [label, list] of groups) {
+      if (!list.length) continue;
+      html += `<div class="cmdk-g" role="presentation">${esc(label)}</div>`;
+      for (const it of list) {
+        const i = items.push(it) - 1;
+        const x = it.x;
+        let l = "", b = "", s = "", r = "";
+        if (it.kind === "page") { l = "Page"; b = x.t; s = x.s; }
+        if (it.kind === "module") { l = `M${String(x.n).padStart(2, "0")}`; b = x.t; s = x.s; }
+        if (it.kind === "lesson") { l = x.id; b = x.t; s = `${x.m} · ${x.c}`; r = (x.f ? '<span class="badge free">Free</span>' : "") + esc(x.d); }
+        if (it.kind === "kit") { l = "Tool"; b = x.t; s = `${x.g} · ${x.l}`; r = x.f ? '<span class="badge free">Free</span>' : ""; }
+        html += `<div class="cmdk-i" role="option" id="cmdk-o${i}" data-i="${i}" aria-selected="false"><span class="ci-l">${esc(l)}</span><span class="ci-b"><b>${hl(b, q)}</b><span>${hl(s, q)}</span></span><span class="ci-r">${r}</span></div>`;
+      }
+    }
+    clist.innerHTML = html || `<p class="cmdk-empty">Nothing matches “${esc(raw)}”. Try “agents”, “research” or “portfolio”.</p>`;
+    ccount.textContent = q.length ? `${items.length} result${items.length === 1 ? "" : "s"}` : `${I.lessons.length} lessons · ${I.modules.length} modules · ${I.kit.length} tools`;
+    select(0);
+  };
+  const select = (i) => {
+    if (!items.length) { cin.removeAttribute("aria-activedescendant"); return; }
+    sel = (i + items.length) % items.length;
+    $$(".cmdk-i", clist).forEach((el) => el.setAttribute("aria-selected", String(+el.dataset.i === sel)));
+    const el = $(`#cmdk-o${sel}`, clist);
+    cin.setAttribute("aria-activedescendant", el.id);
+    el.scrollIntoView({ block: "nearest" });
+  };
+  const openCmdk = async () => {
+    if (!cmdk || cmdk.open) return;
+    setMenu(false);
+    cin.value = "";
+    cmdk.showModal();
+    cin.focus();
+    await loadIndex();
+    renderCmdk();
+  };
+  if (cmdk) {
+    $$("[data-cmdk-open]").forEach((b) => b.addEventListener("click", openCmdk));
+    cin.addEventListener("input", () => INDEX && renderCmdk());
+    cin.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); select(sel + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); select(sel - 1); }
+      else if (e.key === "Enter") { e.preventDefault(); act(items[sel]); }
+    });
+    clist.addEventListener("pointermove", (e) => { const o = e.target.closest(".cmdk-i"); if (o && +o.dataset.i !== sel) select(+o.dataset.i); });
+    clist.addEventListener("click", (e) => { const o = e.target.closest(".cmdk-i"); if (o) act(items[+o.dataset.i]); });
+    cmdk.addEventListener("click", (e) => { if (e.target === cmdk) cmdk.close(); });
+  }
+
+  // ---------- plan builder ----------
+  const planner = $("[data-planner]");
+  if (planner && $("#plan-data")) {
+    const PD = JSON.parse($("#plan-data").textContent);
+    const start = $("[data-start]", planner);
+    const rowsEl = $("[data-pl-rows]", planner);
+    const note = $("[data-pl-note]", planner);
+    const endEl = $("[data-pl-end]", planner);
+    const lenEl = $("[data-pl-len]", planner);
+    let who = $('[aria-checked="true"]', planner)?.dataset.who || "pro";
+    let plan = [];
+    const pad = (n) => String(n).padStart(2, "0");
+    const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const parse = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+    const short = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+    const long = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    const monday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return addDays(d, (8 - d.getDay()) % 7); };
+    start.value = iso(monday());
+    start.min = iso(new Date());
+    const render = () => {
+      const s = parse(start.value) || monday();
+      let k = 0;
+      plan = [];
+      rowsEl.innerHTML = PD.phases.map((p) => {
+        if (who === "pro" && p.skippable) {
+          return `<li class="pr is-skip" data-ph="${p.n}"><span class="pr-d"><b>Skipped</b><span>after the day-1 check</span></span><div class="pr-b"><h3>${esc(p.title)}</h3><p>Pass the five-question check and you start at Phase 2.</p></div><span class="pr-n">Phase ${p.n}</span></li>`;
+        }
+        const a = addDays(s, k * PD.days);
+        const b = addDays(a, PD.days - 1);
+        plan.push({ ...p, a, b, day: k * PD.days + 1 });
+        k++;
+        const ship = p.ship.length ? `<p class="pr-ship">You ship: ${p.ship.map(esc).join(", ")}</p>` : "";
+        return `<li class="pr" data-ph="${p.n}"><span class="pr-d"><b>${short(a)}</b><span>to ${short(b)}</span></span><div class="pr-b"><h3>${p.icon ? `<svg class="ico" aria-hidden="true"><use href="#i-${p.icon}"/></svg>` : ""}${esc(p.title)}</h3><p>${esc(p.line)}</p>${ship}</div><span class="pr-n">Days ${(k - 1) * PD.days + 1}–${k * PD.days}</span></li>`;
+      }).join("");
+      const last = plan[plan.length - 1];
+      endEl.textContent = long(last.b);
+      lenEl.textContent = `${plan.length * PD.days} days`;
+    };
+    radios($("[data-who-group]", planner), (b) => { who = b.dataset.who; note.textContent = b.dataset.note; render(); });
+    start.addEventListener("change", render);
+    const icsText = () => {
+      const ymd = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+      const txt = (s) => String(s).replace(/([\\;,])/g, "\\$1").replace(/\n/g, "\\n");
+      const fold = (line) => line.match(/.{1,73}/g).join("\r\n ");
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+      const ev = plan.flatMap((p) => [
+        "BEGIN:VEVENT", `UID:${ymd(p.a)}-phase-${p.n}@productdzn`, `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${ymd(p.a)}`, `DTEND;VALUE=DATE:${ymd(addDays(p.b, 1))}`,
+        `SUMMARY:${txt(`productdzn · Phase ${p.n}: ${p.title}`)}`,
+        `DESCRIPTION:${txt(`${p.line}${p.ship.length ? `\nYou ship: ${p.ship.join(", ")}` : ""}\nModules: ${p.mods.join(", ")}`)}`,
+        "END:VEVENT",
+      ]);
+      return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//productdzn//90-day plan//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+    };
+    $("[data-pl-ics]", planner).addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([icsText()], { type: "text/calendar" }));
+      a.download = "productdzn-90-day-plan.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast("Calendar file downloaded");
+    });
+    $("[data-pl-copy]", planner).addEventListener("click", () => {
+      const lines = plan.map((p) => `${short(p.a)} to ${short(p.b)}: Phase ${p.n}, ${p.title}${p.ship.length ? ` (you ship: ${p.ship.join(", ")})` : ""}`);
+      copy(`My productdzn plan\n${lines.join("\n")}\nPortfolio live by ${long(plan[plan.length - 1].b)}`, "Plan copied");
+    });
+    render();
+  }
+
+  // ---------- AI pattern demos: switch states, or play through them ----------
+  $$("[data-demo]").forEach((demo) => {
+    const group = $(".seg", demo);
+    if (!group) return;
+    const r = radios(group, (b) => (demo.dataset.state = b.dataset.set));
+    const playBtn = $("[data-play]", demo);
+    playBtn?.addEventListener("click", async () => {
+      if (demo.dataset.playing) return;
+      demo.dataset.playing = "1";
+      playBtn.textContent = "Playing";
+      for (const b of r.buttons) { r.pick(b); await wait(reduce ? 900 : 1800); }
+      delete demo.dataset.playing;
+      playBtn.textContent = "Play states";
+    });
+  });
+
+  // ---------- curriculum: search, free only, phase in view ----------
+  const cq = $("[data-cur-q]");
+  const cfree = $("[data-cur-free]");
+  let applyCur = null;
+  if (cq && cfree) {
+    const rows = $$(".lrow");
+    const mods = $$("details.mod");
+    const phases = $$("section.phase");
+    const count = $("[data-cur-count]");
+    const empty = $("[data-cur-empty]");
+    const opened = new Map(mods.map((m) => [m, m.open]));
+    let was = false;
+    applyCur = () => {
+      const words = norm(cq.value).split(/\s+/).filter(Boolean);
+      const fo = cfree.checked;
+      const on = !!(words.length || fo);
+      let n = 0;
+      rows.forEach((r) => {
+        const ok = (!fo || r.hasAttribute("data-free")) && words.every((w) => r.dataset.q.includes(w));
+        r.hidden = !ok;
+        if (ok) n++;
+      });
+      mods.forEach((m) => {
+        const any = $$(".lrow", m).some((r) => !r.hidden);
+        m.hidden = on && !any;
+        if (on) m.open = any;
+        else if (was) m.open = opened.get(m);
+      });
+      phases.forEach((p) => (p.hidden = on && !$$("details.mod", p).some((m) => !m.hidden)));
+      count.textContent = n;
+      empty.hidden = n > 0;
+      was = on;
+    };
+    cq.addEventListener("input", applyCur);
+    cfree.addEventListener("change", applyCur);
+    const freeFromHash = () => {
+      if (location.hash !== "#free") return;
+      cfree.checked = true;
+      applyCur();
+      $("#free")?.scrollIntoView({ block: "start" });
+    };
+    freeFromHash();
+    addEventListener("hashchange", freeFromHash);
+  }
+  const phaseLinks = $$(".phase-nav a");
+  if (phaseLinks.length && "IntersectionObserver" in window) {
+    const byId = new Map(phaseLinks.map((a) => [a.getAttribute("href").slice(1), a]));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      phaseLinks.forEach((a) => a.classList.remove("on"));
+      byId.get(e.target.id)?.classList.add("on");
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    $$("section.phase").forEach((s) => io.observe(s));
+  }
+
+  // ---------- toolkit: filter, search, free only, detail sheet ----------
+  let openKit = null;
+  if (kitGrid) {
+    const DATA = JSON.parse($("#kit-data")?.textContent || "{}");
+    const cards = $$("[data-kit]", kitGrid);
+    const filters = $("[data-kit-filters]");
+    const search = $("[data-kit-search]");
+    const freeBox = $("[data-kit-free]");
+    const empty = $("[data-kit-empty]");
+    const shown = $("[data-kit-shown]");
+    let g = "all";
+    const apply = () => {
+      const words = norm(search?.value).split(/\s+/).filter(Boolean);
+      const fo = !!freeBox?.checked;
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (g === "all" || c.dataset.g === g) && words.every((w) => c.dataset.q.includes(w)) && (!fo || c.hasAttribute("data-free"));
+        c.parentElement.hidden = !ok;
+        if (ok) n++;
+      });
+      empty.hidden = n > 0;
+      shown.textContent = n;
+    };
+    const pick = (id) => {
+      g = id;
+      $$("[data-g]", filters).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.g === id)));
+      apply();
+    };
+    filters?.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) pick(b.dataset.g); });
+    $$("[data-kit-jobs] [data-g]").forEach((b) => b.addEventListener("click", () => { pick(b.dataset.g); $("#kit")?.scrollIntoView({ block: "start" }); }));
+    search?.addEventListener("input", apply);
+    freeBox?.addEventListener("change", apply);
+
+    const sheet = $("dialog.sheet");
+    let current = null;
+    openKit = (slug) => {
+      const d = DATA[slug];
+      if (!d || !sheet) return;
+      current = d;
+      $("[data-kd-kind]", sheet).textContent = `${d.k} · ${d.g}`;
+      $("[data-kd-title]", sheet).textContent = d.t;
+      $("[data-kd-line]", sheet).textContent = d.l;
+      const does = d.does?.length ? `<h3>What it does</h3><ul>${d.does.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+      const body = d.f
+        ? (d.dl ? `<a class="btn btn-glass btn-sm" href="${esc(d.dl.href)}" download>${esc(d.dl.label)}</a>` : "") +
+          does +
+          (d.blocks || []).map((b, i) => `<div class="code shell"><div class="code-h"><span>${esc(b.label)}</span><button type="button" class="btn btn-flat btn-xs" data-copy="${i}">Copy</button></div><pre class="panel"><code>${esc(b.code)}</code></pre>${b.note ? `<p class="code-note">${esc(b.note)}</p>` : ""}</div>`).join("") +
+          (d.steps?.length ? `<h3>How to use it</h3><ol>${d.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "")
+        : does + `<div class="lock"><b>Included when you enroll</b><p>Every tool in the toolkit comes with the course: the files, the prompts and the steps to use them.</p><a class="btn btn-glass btn-sm" href="index.html#price">Enroll · $499</a></div>`;
+      $("[data-kd-body]", sheet).innerHTML = body;
+      if (!sheet.open) sheet.showModal();
+      $(".sheet-in", sheet).scrollTop = 0;
+      history.replaceState(null, "", `#tool-${slug}`);
+    };
+    kitGrid.addEventListener("click", (e) => { const c = e.target.closest("[data-kit]"); if (c) openKit(c.dataset.kit); });
+    sheet?.addEventListener("click", (e) => {
+      if (e.target === sheet || e.target.closest("[data-close]")) return sheet.close();
+      const b = e.target.closest("[data-copy]");
+      if (b && current) copy(current.blocks[+b.dataset.copy].code, "Copied to clipboard");
+    });
+    sheet?.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+    const fromHash = () => { const m = /^#tool-([\w-]+)$/.exec(location.hash); if (m) openKit(m[1]); };
+    fromHash();
+    addEventListener("hashchange", fromHash);
+  }
+
+  // ---------- inspect mode: hover anything to read its type, colour and spacing ----------
+  const insToggle = $("[data-inspect-toggle]");
+  let insOn = false;
+  let box, tip, chip, last, raf;
+  const hex = (c) => {
+    const m = /rgba?\(([^)]+)\)/.exec(c);
+    if (!m) return c;
+    const [r, g, b, a] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    const h = "#" + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, "0")).join("");
+    return a !== undefined && a < 1 ? `${h} ${Math.round(a * 100)}%` : h;
+  };
+  const rnd = (n) => Math.round(n * 10) / 10;
+  const isIns = (el) => el.closest?.(".ins-box, .ins-tip, .ins-chip");
+  const show = (el) => {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    const pad = [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map((v) => Math.round(parseFloat(v)));
+    Object.assign(box.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderWidth: pad.map((p) => `${p}px`).join(" ") });
+    const fam = cs.fontFamily.split(",")[0].replace(/["']/g, "");
+    const lh = cs.lineHeight === "normal" ? "auto" : rnd(parseFloat(cs.lineHeight));
+    const ls = parseFloat(cs.letterSpacing) || 0;
+    const name = el.tagName.toLowerCase() + (el.classList[0] ? `.${el.classList[0]}` : "");
+    const bg = cs.backgroundColor;
+    const hasBg = bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg);
+    const radius = parseFloat(cs.borderTopLeftRadius);
+    tip.innerHTML =
+      `<span><b>${esc(name)}</b>  ${Math.round(r.width)} × ${Math.round(r.height)}</span>` +
+      `<span>${esc(fam)} ${rnd(parseFloat(cs.fontSize))}/${lh} · ${cs.fontWeight}${ls ? ` · ${rnd(ls)}px` : ""}</span>` +
+      `<span><i class="sw" style="background:${cs.color}"></i>${hex(cs.color)}${hasBg ? `   <i class="sw" style="background:${bg}"></i>${hex(bg)}` : ""}</span>` +
+      (pad.some(Boolean) ? `<span>padding ${pad.join(" ")}</span>` : "") +
+      (radius ? `<span>radius ${radius > 500 ? "pill" : rnd(radius)}</span>` : "");
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    let top = r.bottom + 8;
+    if (top + th > innerHeight - 8) top = Math.max(8, r.top - th - 8);
+    const left = Math.min(Math.max(8, r.left), innerWidth - tw - 8);
+    Object.assign(tip.style, { left: `${left}px`, top: `${top}px` });
+  };
+  const onMove = (e) => {
+    const el = e.target;
+    if (!el || el === last || isIns(el) || el === document.documentElement || el === document.body) return;
+    last = el;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => show(el));
+  };
+  const onScrollIns = () => { if (last) show(last); };
+  const block = (e) => { if (!e.target.closest(".inspect-sw, .ins-chip")) { e.preventDefault(); e.stopPropagation(); } };
+  const setInspect = (on) => {
+    insOn = on;
+    if (insToggle) insToggle.checked = on;
+    root.classList.toggle("inspect", on);
+    if (on) {
+      box = Object.assign(document.createElement("div"), { className: "ins-box" });
+      tip = Object.assign(document.createElement("div"), { className: "ins-tip" });
+      chip = Object.assign(document.createElement("div"), { className: "ins-chip", innerHTML: 'Inspect mode <kbd class="kbd">Esc</kbd>' });
+      document.body.append(box, tip, chip);
+      addEventListener("pointermove", onMove, { passive: true });
+      addEventListener("scroll", onScrollIns, { passive: true });
+      addEventListener("click", block, true);
+      toast("Inspect mode on. Hover anything.");
+    } else {
+      [box, tip, chip].forEach((x) => x?.remove());
+      last = null;
+      removeEventListener("pointermove", onMove);
+      removeEventListener("scroll", onScrollIns);
+      removeEventListener("click", block, true);
+    }
+  };
+  insToggle?.addEventListener("change", () => setInspect(insToggle.checked));
+
+  // ---------- keyboard ----------
+  addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdk?.open) cmdk.close(); else openCmdk();
+      return;
+    }
+    if (typing(document.activeElement) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "/" && cmdk && !document.querySelector("dialog[open]")) { e.preventDefault(); openCmdk(); }
+    else if (e.shiftKey && e.key.toLowerCase() === "i" && matchMedia("(hover: hover)").matches) { e.preventDefault(); setInspect(!insOn); }
+    else if (e.key === "Escape" && insOn && !document.querySelector("dialog[open]")) setInspect(false);
+  });
+})();
