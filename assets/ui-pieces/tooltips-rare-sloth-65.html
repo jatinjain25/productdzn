@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animated tooltip</title><style>html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center;background:#fff;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}</style><style>.payment-button {
+  --background: #1abcfe;
+  --text-color: #fff;
+  --hover-background: #1c7397;
+  --hover-text-color: #fff;
+  --border-radius: 4px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  display: inline-block;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0.5em 1.5em;
+  background: var(--background);
+  color: var(--text-color);
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  transition: transform 0.2s ease-in-out, background 0.3s ease-in-out,
+    color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  text-transform: uppercase;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.label {
+  z-index: 1;
+}
+
+.price {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform-origin: 100%;
+  transform: scale(1);
+  transition: transform 0.3s ease-in-out, color 0.3s ease-in-out,
+    background 0.3s ease-in-out;
+  color: var(--background);
+  background: var(--text-color);
+  border-radius: var(--border-radius);
+  font-weight: bold;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.payment-button:hover {
+  transform: scale(1.05);
+  background: var(--hover-background);
+  color: var(--hover-text-color);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+.payment-button:hover .price {
+  transform: scale(0);
+}</style></head><body><div class="payment-button">
+  <span class="label">Pay Now</span>
+  <span class="price">$49.99</span>
+</div></body></html>

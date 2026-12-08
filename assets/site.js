@@ -58,6 +58,8 @@
     let d = el.tagName === "DETAILS" ? el : el.closest("details");
     if (!d) return;
     while (d) { d.open = true; d = d.parentElement?.closest("details"); }
+    const ld = el.classList.contains("lrow") && el.querySelector("details.ld");
+    if (ld) ld.open = true;
     if (el.classList.contains("lrow")) { el.classList.remove("is-hit"); void el.offsetWidth; el.classList.add("is-hit"); }
     requestAnimationFrame(() => el.scrollIntoView({ block: el.classList.contains("lrow") ? "center" : "start" }));
   };
@@ -187,13 +189,13 @@
     const q = norm(raw).split(/\s+/).filter(Boolean);
     const I = INDEX;
     const groups = [];
-    const lessonHref = (l) => `curriculum.html#lesson-${l.id.replace(".", "-")}`;
+    const lessonHref = (l) => `course.html#lesson-${l.id.replace(".", "-")}`;
     if (!q.length) {
       groups.push(["Go to", I.pages.slice(0, 5).map((x) => ({ kind: "page", x, href: x.u }))]);
       groups.push(["Free lessons to start with", I.lessons.filter((l) => l.f).filter((_, i) => [0, 7, 19, 20].includes(i)).map((x) => ({ kind: "lesson", x, href: lessonHref(x) }))]);
     } else {
       groups.push(["Pages", top(I.pages, q, (x) => [[x.t, 3], [x.s, 1]], 4).map((x) => ({ kind: "page", x, href: x.u }))]);
-      groups.push(["Modules", top(I.modules, q, (x) => [[x.t, 3], [`module ${x.n}`, 3]], 4).map((x) => ({ kind: "module", x, href: `curriculum.html#module-${x.n}` }))]);
+      groups.push(["Modules", top(I.modules, q, (x) => [[x.t, 3], [`module ${x.n}`, 3]], 4).map((x) => ({ kind: "module", x, href: `course.html#module-${x.n}` }))]);
       groups.push(["Lessons", top(I.lessons, q, (x) => [[x.t, 3], [x.id, 3], [x.c, 1], [x.m, 1]], 8).map((x) => ({ kind: "lesson", x, href: lessonHref(x) }))]);
       groups.push(["Toolkit", top(I.kit, q, (x) => [[x.t, 3], [x.l, 1], [x.g, 1]], 5).map((x) => ({ kind: "kit", x, href: `toolkit.html#tool-${x.s}` }))]);
     }
@@ -537,5 +539,91 @@
     if (e.key === "/" && cmdk && !document.querySelector("dialog[open]")) { e.preventDefault(); openCmdk(); }
     else if (e.shiftKey && e.key.toLowerCase() === "i" && matchMedia("(hover: hover)").matches) { e.preventDefault(); setInspect(!insOn); }
     else if (e.key === "Escape" && insOn && !document.querySelector("dialog[open]")) setInspect(false);
+  });
+})();
+
+// Running reviews: copy each row once so it loops without a gap. The copies are hidden from screen readers.
+// With reduced motion the rows stay still and scroll sideways instead.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("[data-marquee] .track").forEach((track) => {
+    [...track.children].forEach((card) => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      track.appendChild(copy);
+    });
+    track.closest("[data-marquee]").classList.add("is-running");
+  });
+})();
+
+// ---------- the reader: a free lesson's written part, in full ----------
+(() => {
+  const dlg = document.querySelector("dialog.reader");
+  if (!dlg) return;
+  const q = (sel) => dlg.querySelector(sel);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const paras = (a) => (a || []).map((p) => `<p>${md(p)}</p>`).join("");
+  const pct = (a, b) => `${((a / b) * 100).toFixed(2)}%`;
+  const steps = (xs, cls) => `<ol class="${cls}">${xs.map((x) => `<li><b>${esc(x.label)}</b>${x.note ? `<span>${md(x.note)}</span>` : ""}</li>`).join("")}</ol>`;
+  const figure = (f) => {
+    let inner = "";
+    if (f.kind === "screen" && f.shot) {
+      const s = f.shot, marks = s.marks || [];
+      inner = `<div class="rd-screen${s.w > s.h ? " is-wide" : ""}"><div class="rd-shot"><img src="${esc(s.src)}" alt="${esc(f.title || s.name)}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async" />` +
+        marks.map((m) => `<span class="rd-mark" style="left:${pct(m.x, s.w)};top:${pct(m.y, s.h)};width:${pct(m.w, s.w)};height:${pct(m.h, s.h)}"><i>${esc(m.tag)}</i></span>`).join("") +
+        `</div><ol class="rd-notes">${marks.map((m) => `<li><i>${esc(m.tag)}</i><span><b>${esc(m.label)}</b>${esc(m.note)}</span></li>`).join("")}</ol></div>`;
+    } else if (f.kind === "flow") inner = steps(f.steps || [], "rd-flow");
+    else if (f.kind === "layers") inner = steps(f.layers || [], "rd-layers");
+    else if (f.kind === "compare") {
+      const side = (x, cls) => `<div class="${cls}"><p class="rd-cl">${esc(x.label)}</p><ul>${(x.points || []).map((p) => `<li>${md(p)}</li>`).join("")}</ul></div>`;
+      inner = `<div class="rd-compare">${side(f.left, "rd-l")}${side(f.right, "rd-r")}</div>`;
+    }
+    const cap = (f.title ? `<b>${esc(f.title)}</b>` : "") + (f.caption ? `<span>${esc(f.caption)}</span>` : "");
+    return `<figure class="rd-fig is-${esc(f.kind)}">${inner}${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+  };
+  const table = (t) => `<div class="rd-table"><table><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  let data = null;
+  const load = () => (data ||= fetch("assets/read.json").then((r) => r.json()).catch(() => (data = null)));
+  const show = async (id) => {
+    q("[data-rd-meta]").textContent = `Lesson ${id}`;
+    q("[data-rd-title]").textContent = "";
+    q("[data-rd-body]").innerHTML = '<p class="rd-wait">Loading the lesson…</p>';
+    q("[data-rd-end]").innerHTML = "";
+    if (!dlg.open) dlg.showModal();
+    const all = await load();
+    const l = all?.[id];
+    if (!l) { q("[data-rd-body]").innerHTML = '<p class="rd-wait">This lesson could not load. Check your connection and try again.</p>'; return; }
+    const ids = Object.keys(all), next = ids[ids.indexOf(id) + 1];
+    q("[data-rd-meta]").textContent = `Lesson ${id} · ${l.m}${l.d ? ` · ${l.d} video` : ""}`;
+    q("[data-rd-title]").textContent = l.t;
+    q("[data-rd-body]").innerHTML = `<div class="rd-intro">${paras(l.intro)}</div>` +
+      l.sections.map((s) => `<section><h3>${esc(s.heading)}</h3>${paras(s.paras)}${s.figure ? figure(s.figure) : ""}${s.table ? table(s.table) : ""}${paras(s.after)}</section>`).join("");
+    q("[data-rd-end]").innerHTML = `<p class="lm"><b>You make</b> ${esc(l.makes)}</p><div class="rd-acts">` +
+      (l.v ? `<button type="button" class="btn btn-glass btn-sm" data-lesson="${esc(id)}">Watch the video${l.d ? `, ${esc(l.d)}` : ""}</button>` : "") +
+      (next ? `<button type="button" class="btn btn-flat btn-sm" data-read="${esc(next)}">Next free lesson: ${esc(next)} ${esc(all[next].t)}</button>` : "") + `</div>`;
+    q(".rd-in").scrollTop = 0;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-read]");
+    if (!b) return;
+    e.preventDefault();
+    show(b.dataset.read);
+  });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+  // Opening the reader once warms the file for the next one.
+  document.querySelectorAll("[data-read]").forEach((b) => b.addEventListener("pointerenter", load, { once: true }));
+})();
+
+// ---------- jobs: India, abroad or all ----------
+(() => {
+  const bar = document.querySelector("[data-job-filters]");
+  if (!bar) return;
+  const cards = [...document.querySelectorAll("[data-jobs] .jcard")];
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-region]");
+    if (!b) return;
+    bar.querySelectorAll("[data-region]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    cards.forEach((c) => (c.hidden = b.dataset.region !== "all" && c.dataset.region !== b.dataset.region));
   });
 })();

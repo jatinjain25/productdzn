@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI library: animated components for your portfolio site | productdzn</title>
+  <meta name="description" content="Animated components and UI pieces for a designer&#x27;s portfolio site, in plain React and CSS: galleries, text effects, buttons, scroll effects, backgrounds, loaders and more." />
+  <link rel="canonical" href="https://productdzn.com/ui-library.html" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="productdzn" />
+  <meta property="og:title" content="UI library: animated components for your portfolio site | productdzn" />
+  <meta property="og:description" content="Animated components and UI pieces for a designer&#x27;s portfolio site, in plain React and CSS: galleries, text effects, buttons, scroll effects, backgrounds, loaders and more." />
+  <meta property="og:url" content="https://productdzn.com/ui-library.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=838f3381" />
+  <!-- gen:n-site-ld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://productdzn.com/#org","name":"productdzn","url":"https://productdzn.com/","description":"An AI product design course for product, UI and UX designers."},{"@type":"WebSite","@id":"https://productdzn.com/#site","name":"productdzn","url":"https://productdzn.com/","publisher":{"@id":"https://productdzn.com/#org"}}]}</script><!-- /gen:n-site-ld -->
+  <!-- gen:crumbs-ui --><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://productdzn.com/"},{"@type":"ListItem","position":2,"name":"UI library","item":"https://productdzn.com/ui-library.html"}]}</script><!-- /gen:crumbs-ui -->
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".28" height="1" rx=".025"/><rect x="0.36" y="0" width=".28" height="1" rx=".025"/><rect x="0.72" y="0" width=".28" height="1" rx=".025"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A.5 .5 0 0 1 0 1 Z M1 0 A.5 .5 0 0 0 1 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M0 1 V.6 H.3333 V.3 H.6667 V0 H1 V1 Z"/></g></symbol><symbol id="i-build" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".28" height="1" rx=".025"/><rect x="0.36" y="0" width=".28" height="1" rx=".025"/><rect x="0.72" y="0" width=".28" height="1" rx=".025"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A.5 .5 0 0 1 0 1 Z M1 0 A.5 .5 0 0 0 1 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.34 0 H1 V.66 H.76 V.24 H.34 Z M0.035 0.795 L0.755 0.075 L0.925 0.245 L0.205 0.965 Z"/></g></symbol><symbol id="i-prototype" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><rect width="1" height="1" rx=".26"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width="1" height=".28" rx=".14"/><rect x="0" y="0.36" width="1" height=".28" rx=".14"/><rect x="0" y="0.72" width="1" height=".28" rx=".14"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M.5 0 A.5 .5 0 0 0 1 .5 A.5 .5 0 0 0 .5 1 A.5 .5 0 0 0 0 .5 A.5 .5 0 0 0 .5 0 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M0 0 H1 A1 1 0 0 1 0 1 Z"/></g></symbol><symbol id="i-design" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><rect x=".415" y="0" width=".17" height="1" transform="rotate(0 .5 .5)"/><rect x=".415" y="0" width=".17" height="1" transform="rotate(45 .5 .5)"/><rect x=".415" y="0" width=".17" height="1" transform="rotate(90 .5 .5)"/><rect x=".415" y="0" width=".17" height="1" transform="rotate(135 .5 .5)"/></g><g transform="translate(52.5 0) scale(47.5)"><path d="M1 0 V1 H0 A1 1 0 0 1 1 0 Z"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A.5 .5 0 0 1 0 1 Z M1 0 A.5 .5 0 0 0 1 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g></symbol><symbol id="i-iterate" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><path d="M.04 .04 L.96 .5 L.04 .96 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><path d="M0 1 V.76 A.24 .24 0 0 1 .24 1 Z"/><path d="M0 .5 A.5 .5 0 0 1 .5 1 M0 .15 A.85 .85 0 0 1 .85 1" fill="none" stroke="currentColor" stroke-width=".17"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 1 V.6 H.3333 V.3 H.6667 V0 H1 V1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx=".5" cy=".5" r=".5"/></g></symbol><symbol id="i-research" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx=".4" cy=".4" r=".3" fill="none" stroke="currentColor" stroke-width=".11"/><path d="M.61 .61 L.96 .96" stroke="currentColor" stroke-width=".14"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".28" height="1" rx=".025"/><rect x="0.36" y="0" width=".28" height="1" rx=".025"/><rect x="0.72" y="0" width=".28" height="1" rx=".025"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M.02 .14 Q.26 .03 .47 .17 V.95 Q.26 .84 .02 .92 Z"/><path d="M.98 .14 Q.74 .03 .53 .17 V.95 Q.74 .84 .98 .92 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx="0.28" cy="0.28" r=".27"/><circle cx="0.28" cy="0.72" r=".27"/><circle cx="0.72" cy="0.28" r=".27"/><circle cx="0.72" cy="0.72" r=".27"/><circle cx=".5" cy=".5" r=".22"/></g></symbol><symbol id="i-solve" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><g transform="matrix(1 0 0 -1 0 1)"><path d="M.34 0 H1 V.66 H.76 V.24 H.34 Z M0.035 0.795 L0.755 0.075 L0.925 0.245 L0.205 0.965 Z"/></g></g><g transform="translate(52.5 0) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 H1 V.25 A.5 .5 0 0 1 0 .25 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.33 0 H.67 V.33 H1 V.67 H.67 V1 H.33 V.67 H0 V.33 H.33 Z"/></g></symbol><symbol id="i-user" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx=".5" cy=".24" r=".24"/><path d="M0 1 A.5 .5 0 0 1 1 1 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><path d="M0.08 1 V.5 A0.42 0.42 0 0 1 0.92 .5 V1" fill="none" stroke="currentColor" stroke-width="0.16"/><path d="M0.26 1 V.5 A0.24 0.24 0 0 1 0.74 .5 V1" fill="none" stroke="currentColor" stroke-width="0.12"/><path d="M0.41 1 V.5 A0.09 0.09 0 0 1 0.59 .5 V1" fill="none" stroke="currentColor" stroke-width="0.08"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 0 0 Z M1 0 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 1 0 Z M1 1 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 1 1 Z M0 1 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 0 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><rect width="1" height="1" rx=".26"/></g></symbol><symbol id="i-product" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><path d="M0.5 0.054 L0.887 0.27 L0.5 0.486 L0.113 0.27 Z M0.0915 0.305 L0.4785 0.521 L0.4785 0.935 L0.0915 0.719 Z M0.5215 0.521 L0.9085 0.305 L0.9085 0.719 L0.5215 0.935 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".46" height=".46" rx=".04"/><rect x="0" y="0.54" width=".46" height=".46" rx=".04"/><rect x="0.54" y="0" width=".46" height=".46" rx=".04"/><rect x="0.54" y="0.54" width=".46" height=".46" rx=".04"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 H1 A.5 .5 0 0 1 0 0 Z M0 1 H1 A.5 .5 0 0 0 0 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx=".5" cy=".5" r=".5"/></g></symbol><symbol id="i-create" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx="0.8" cy="0.5" r=".2"/><circle cx="0.7121" cy="0.7121" r=".2"/><circle cx="0.5" cy="0.8" r=".2"/><circle cx="0.2879" cy="0.7121" r=".2"/><circle cx="0.2" cy="0.5" r=".2"/><circle cx="0.2879" cy="0.2879" r=".2"/><circle cx="0.5" cy="0.2" r=".2"/><circle cx="0.7121" cy="0.2879" r=".2"/><circle cx=".5" cy=".5" r=".32"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width="1" height=".28" rx=".14"/><rect x="0" y="0.36" width="1" height=".28" rx=".14"/><rect x="0" y="0.72" width="1" height=".28" rx=".14"/></g><g transform="translate(0 52.5) scale(47.5)"><g transform="matrix(-1 0 0 1 1 0)"><path d="M0 1 V.76 A.24 .24 0 0 1 .24 1 Z"/><path d="M0 .5 A.5 .5 0 0 1 .5 1 M0 .15 A.85 .85 0 0 1 .85 1" fill="none" stroke="currentColor" stroke-width=".17"/></g></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.5 0 A.5 .5 0 0 0 1 .5 A.5 .5 0 0 0 .5 1 A.5 .5 0 0 0 0 .5 A.5 .5 0 0 0 .5 0 Z"/></g></symbol><symbol id="i-ship" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><path d="M0 .12 L.5 .5 L0 .88 Z M.5 .12 L1 .5 L.5 .88 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><circle cx=".5" cy=".5" r=".5"/></g><g transform="translate(0 52.5) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.34 0 H1 V.66 H.76 V.24 H.34 Z M0.035 0.795 L0.755 0.075 L0.925 0.245 L0.205 0.965 Z"/></g></symbol></svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="productdzn.com home"><svg class="mark" aria-hidden="true" focusable="false"><use href="#logo"/></svg><span class="wm">product<b>dzn</b><i>.com</i></span></a>
+      <nav class="nav-links" aria-label="Primary"><a href="course.html">Course</a><a href="toolkit.html">Toolkit</a><a href="ui-library.html" aria-current="page">UI library</a><a href="index.html#price">Pricing</a></nav>
+      <div class="nav-end">
+        <button type="button" class="search-trigger" data-cmdk-open aria-label="Search lessons, modules and tools">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="st-l">Search lessons</span><span class="st-k"><kbd class="kbd" data-mod>⌘</kbd><kbd class="kbd">K</kbd></span>
+        </button>
+        <a class="btn btn-glass btn-sm" href="#signin" data-cta="nav-signin">Sign in</a>
+        <button type="button" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <nav class="wrap" aria-label="Menu"><a href="course.html">Course</a><a href="toolkit.html">Toolkit</a><a href="ui-library.html" aria-current="page">UI library</a><a href="index.html#price">Pricing</a><a href="course.html#free">Free lessons</a><a href="#signin">Sign in</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="band band-plum on-green band-page">
+    <section class="page-hero wrap-mid">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">UI library</span></nav>
+      <h1>The UI library</h1>
+      <p class="lead">Animated components and small UI pieces for your portfolio site, in plain React and CSS. Copy one in, then change the words and colours to make it yours.</p>
+      <p class="facts-line"><span><!-- gen:n-ui-count -->62<!-- /gen:n-ui-count --> animated components</span><span><!-- gen:n-ui-pieces-count -->154<!-- /gen:n-ui-pieces-count --> UI pieces</span><span><!-- gen:n-ui-free -->17<!-- /gen:n-ui-free --> free</span></p>
+      <div class="cta-row">
+        <a class="btn btn-glass btn-lg" href="#components" data-cta="ui-browse">Browse the library</a>
+        <a class="btn btn-flat btn-lg" href="index.html#price" data-cta="ui-price">See pricing</a>
+      </div>
+      <p class="hint">The first component in each group is free, and so are some UI pieces. The rest come with lifetime access.</p>
+    </section>
+    </div>
+
+    <section id="components" class="sec wrap-wide" aria-label="Animated components">
+      <nav class="chips ui-nav" aria-label="Groups"><!-- gen:n-ui-nav --><a class="chip" data-c="1" href="#ui-cards-and-galleries">Cards and galleries <span>18</span></a><a class="chip" data-c="2" href="#ui-text">Text <span>13</span></a><a class="chip" data-c="3" href="#ui-buttons">Buttons <span>7</span></a><a class="chip" data-c="4" href="#ui-scroll-and-motion">Scroll and motion <span>8</span></a><a class="chip" data-c="5" href="#ui-menus-and-sections">Menus and sections <span>10</span></a><a class="chip" data-c="6" href="#ui-backgrounds">Backgrounds <span>6</span></a><a class="chip" href="#pieces">UI pieces <span>154</span></a><!-- /gen:n-ui-nav --></nav>
+      <!-- gen:n-ui-groups -->
+        <section class="ui-group" id="ui-cards-and-galleries" aria-labelledby="ui-cards-and-galleries-h">
+          <h2 id="ui-cards-and-galleries-h"><span class="ui-dot" data-c="1" aria-hidden="true"></span>Cards and galleries <span class="ui-n">18</span></h2>
+          <ul class="ui-grid">
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/expand-gallery.webp" alt="Expand gallery: Colour panels that open wide as you point at them." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">01</span><b>Expand gallery</b><span class="badge free">Free</span></p>
+              <p class="ui-l">A row of project panels: the one you point at opens wide and the others fold into slim strips with their names on their side. Good for a selected work strip on a home page.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/image-strip.webp" alt="Tile strip: Slim coloured panels in a row. The one you point at opens wide." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">02</span><b>Tile strip</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A row of narrow coloured panels that take turns opening wide, with the title rising in letter by letter. Works as a selected-work strip near the top of a portfolio.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/parallax-gallery.webp" alt="Parallax gallery: A strip of coloured frames to drag. A big number drifts inside each one." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">03</span><b>Parallax gallery</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">An endless strip of your projects as coloured frames. Drag it, scroll it or use the arrow keys; it glides to a stop while the big number in each frame drifts the other way.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/tilt-card.webp" alt="Tilt card: A project card that leans in 3D under the cursor." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">04</span><b>Tilt card</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Wrap a project card and it tilts in 3D as the cursor moves over it, then settles flat. A light touch for a grid of work.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/work-carousel.webp" alt="Work carousel: A row of projects to drag or step through with arrows." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">05</span><b>Work carousel</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A sliding row of project cards with arrows and dots. Show one, two or three at a time; visitors drag it or tap to move along.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/lightbox-grid.webp" alt="Lightbox grid: A grid of colour tiles where each tile grows into a full view." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">06</span><b>Lightbox grid</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Click a tile and it grows out of its slot to fill the screen; swipe or use the arrow keys to move on, and pull down to close. For a project page with many pieces to show.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/project-list-reveal.webp" alt="Project list: Project names that show a colour card as you point at them." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">07</span><b>Project list</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A list of project names in large type. Point at one and its colour card follows the pointer, leaning into fast moves; on a phone it sits still beside the list. Made for a case studies index.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/contact-sheet.webp" alt="Contact sheet: Film strips where you circle or strike frames, with a loupe." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">08</span><b>Contact sheet</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Options laid out as frames on film strips. Click a frame to circle it, again to strike it out, and hover to look closer through a loupe. Fits a process section that shows what made the cut.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/split-cards.webp" alt="Split cards: Two joined cards. The one you point at lifts away." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">09</span><b>Split cards</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Two cards joined by a dotted line. The one you point at springs outwards, rounds its corners and lifts. Good for two services or two kinds of work.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/spotlight-card.webp" alt="Spotlight card: A soft light and a lit edge follow the pointer across a card." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">10</span><b>Spotlight card</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A card whose edge lights up in blue where the pointer is, with a soft light inside. Good for a row of services or prices.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/border-beam.webp" alt="Border beam: A short beam of light runs round the edge of a card." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">11</span><b>Border beam</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A short beam of colour travels round the border of any card. Use it to draw the eye to one thing, like your newest project or a booking note.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/image-compare.webp" alt="Compare slider: Drag a line across to compare two versions." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">12</span><b>Compare slider</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Two panels stacked with a line you drag across, by mouse, finger or arrow keys. Put any content in each, like an old colour set against the new one, or a first draft against the final.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/image-trail.webp" alt="Tile trail: Colour tiles follow the cursor, then fade." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">13</span><b>Tile trail</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Move across the area and tiles pop up along the path, then fade away. Fill each with a colour or a project name; made for the top of a portfolio or a big Selected work heading.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/flip-card.webp" alt="Flip card: A project card that turns over to show the brief." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">14</span><b>Flip card</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Point at a card, or tap it on a phone, and it turns over to show the story behind the project. Good for a grid of selected work.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/case-study-card.webp" alt="Case study card: The cover swings open and a tab slides out to read." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">15</span><b>Case study card</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A case study shaped like a folder, with a coloured cover under the title. Point at it and the cover opens a little while a blue tab slides out from behind, asking for a click.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/expanding-card.webp" alt="Expanding card: A small project card that springs open into the full story." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">16</span><b>Expanding card</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Starts as a title and one line of detail. Click it and it grows to show the full brief, which suits project notes or a list of services.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/layered-card.webp" alt="Layered card: A card with a fine pressed edge, shown here as a contact card." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">17</span><b>Layered card</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Thin light and dark rings give the card a soft, pressed edge. Use it for a contact card or a price box.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/review-stack.webp" alt="Review stack: Client quotes as a stack of cards that step forward." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">18</span><b>Review stack</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Client words shown as a stack of cards: you read the front one, and the next steps forward on a click or an arrow key. Fits a short section of kind words.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="ui-group" id="ui-text" aria-labelledby="ui-text-h">
+          <h2 id="ui-text-h"><span class="ui-dot" data-c="2" aria-hidden="true"></span>Text <span class="ui-n">13</span></h2>
+          <ul class="ui-grid">
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/cut-reveal.webp" alt="Cut reveal: Words rise into place from behind a clean edge." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">19</span><b>Cut reveal</b><span class="badge free">Free</span></p>
+              <p class="ui-l">Each letter or word slides up from behind an invisible line, one after another. Made for your name, a page title or a big statement, and it can wait until it scrolls into view.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/line-shadow-text.webp" alt="Line shadow text: A big word with a shadow of fine lines that slowly drift." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">20</span><b>Line shadow text</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A heading with an offset shadow drawn in fine diagonal lines that slowly drift, like a print screen. Best on one or two large words.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/wave-reveal.webp" alt="Wave reveal: A heading arrives letter by letter, sharpening as it lands." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">21</span><b>Wave reveal</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Each letter drops into place a beat after the one before, coming out of a slight blur. Made for the first line of a home page.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/letter-swap.webp" alt="Letter swap: Letters roll over one by one when you point at a link." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">22</span><b>Letter swap</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Point at a word and its letters roll up and back in a quick wave. Good for menu links and small buttons; on touch screens you can play it from code.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/word-rotate.webp" alt="Word rotate: One word in a headline swaps for the next, over and over." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">23</span><b>Word rotate</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">One word in your headline drops away and the next drops in. Good for a hero line such as &quot;I design packaging&quot;, cycling through what you make.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/flip-text.webp" alt="Flip text: Letters turn over in a wave. For your name or a title." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">24</span><b>Flip text</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Each letter turns over in 3D, one after another in a wave, then starts again. Made for a name, a title or one big word.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/number-reels.webp" alt="Number reels: Numbers spin into place like a slot machine." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">25</span><b>Number reels</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Numbers and words spin into their new value like slot-machine reels, with a little motion blur. Good for stats: projects, clients, years.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/typing-text.webp" alt="Typing text: Lines type themselves out, then delete for the next one." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">26</span><b>Typing text</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Text types itself letter by letter with a blinking cursor, and can delete and type the next line. Use it for a short hello at the top of your home page.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/hyper-text.webp" alt="Shuffle text: Letters shuffle, then settle into your name. Again on hover." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">27</span><b>Shuffle text</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Letters shuffle at random and settle left to right into the real word, and do it again when the pointer passes over. Suits your name or the links in a menu.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/number-ticker.webp" alt="Number ticker: Numbers count up when they come into view." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">28</span><b>Number ticker</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A number counts up from zero and eases to a stop once it scrolls into view. For the stats row on an about page: years, brands, projects.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/underline-link.webp" alt="Underline links: Three ways for a link's underline to move." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">29</span><b>Underline links</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Link underlines that grow from the middle, sweep through, or slide away and come back. The line follows the size of your type, so it suits a footer or a big menu.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/split-letters.webp" alt="Split letters: A big word splits open along its middle under the pointer." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">30</span><b>Split letters</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Point at a letter and it parts at the middle, with its neighbours opening a little less. Suits a large name or section title.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/mirror-text.webp" alt="Mirror text: Thin echoes sit above a word and slide away on hover." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">31</span><b>Mirror text</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Three slices of the word stack above it like an echo, then slide off one after another when pointed at. Strong as large menu links.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="ui-group" id="ui-buttons" aria-labelledby="ui-buttons-h">
+          <h2 id="ui-buttons-h"><span class="ui-dot" data-c="3" aria-hidden="true"></span>Buttons <span class="ui-n">7</span></h2>
+          <ul class="ui-grid">
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/magnetic-button.webp" alt="Magnetic button: A button that leans towards the cursor as it comes close." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">32</span><b>Magnetic button</b><span class="badge free">Free</span></p>
+              <p class="ui-l">Wrap any button and it drifts towards the cursor when it comes near, then springs back. Best kept for one call to action, like Hire me.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/tactile-button.webp" alt="Tactile button: A solid button with a raised lip that sinks when pressed." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">33</span><b>Tactile button</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A darker lip along the bottom edge makes it look raised, and pressing flattens it. It has a loading state for forms such as a project brief.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/burst-button.webp" alt="Burst button: A button that shows sending, then a tick and a small burst." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">34</span><b>Burst button</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">For actions that take a moment, like sending a brief: the label turns into a spinner, then a tick with a burst of small chips in Figma colours, or shakes on an error. The width follows each label.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/sweep-button.webp" alt="Sweep button: An arrow sweeps across and fills the button." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">35</span><b>Sweep button</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A big pill button. Point at it and the arrow circle sweeps across until the whole button is blue.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/hover-fill-button.webp" alt="Hover fill button: A small dot floods the button in black." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">36</span><b>Hover fill button</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A plain button with a small black dot. Point at it and the dot floods the button while the words slide across with an arrow.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/spin-colour-button.webp" alt="Spinning colour button: Two close colours turn slowly inside the button." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">37</span><b>Spinning colour button</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">The fill is a slow sweep between two close shades, so the button feels alive without shouting. Blue and yellow fills are included, with green, purple and ink to pick from.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/soft-gradient-button.webp" alt="Gradient button: A soft button with a fine gradient edge, in blue, green or ink." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">38</span><b>Gradient button</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A button with a thin gradient edge and layered washes of one colour, so it reads as soft glass rather than a flat fill. For a quiet call to action such as Book a call.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="ui-group" id="ui-scroll-and-motion" aria-labelledby="ui-scroll-and-motion-h">
+          <h2 id="ui-scroll-and-motion-h"><span class="ui-dot" data-c="4" aria-hidden="true"></span>Scroll and motion <span class="ui-n">8</span></h2>
+          <ul class="ui-grid">
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/scroll-mask-image.webp" alt="Scroll mask reveal: Panels that open with a wipe, circle or blinds as you scroll." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">39</span><b>Scroll mask reveal</b><span class="badge free">Free</span></p>
+              <p class="ui-l">A panel that opens as it scrolls into view, with a wipe, a curtain, a circle, blinds or a slow zoom, while its content drifts a little behind the page. Use it to pace the sections of a case study.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/float-3d.webp" alt="3D float: Tiles drift and turn slowly, as if on water." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">40</span><b>3D float</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Wrap anything and it drifts and turns gently in 3D, never quite in step. Scatter a few pieces of work around your name for a calm opening screen.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/stacking-cards.webp" alt="Stacking cards: Case studies pile up on each other as you scroll." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">41</span><b>Stacking cards</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Each case study sticks near the top as you scroll and the next one slides over it, while the ones underneath shrink back. Works on the page or inside a box.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/logo-marquee.webp" alt="Logo marquee: Client names slide past in an endless row." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">42</span><b>Logo marquee</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A row of client names or logos that slides past without end and stops when hovered. Two rows running opposite ways make a calm logo wall.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/gooey-loader.webp" alt="Gooey loader: Three dots that swing and melt into each other." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">43</span><b>Gooey loader</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A loading sign of three dots that swing and merge like liquid. For while a page or a form is loading.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/scroll-text-reveal.webp" alt="Scroll text reveal: A paragraph lights up word by word as you scroll." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">44</span><b>Scroll text reveal</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A paragraph stays pinned while you scroll and each word turns from faint to full. Made for the one statement on your about page.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/orbiting-circles.webp" alt="Orbiting circles: Small icons circle round a centre on one or more rings." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">45</span><b>Orbiting circles</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Icons travel round a centre point on rings of any size, each ring at its own speed. Shows the skills or tools you bring, with your initials in the middle.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/cursor-label.webp" alt="Cursor label: A round View label takes over the cursor on your work." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">46</span><b>Cursor label</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Over your project grid, the cursor turns into a round label of your choice, like View case. It stays out of the way on touch screens.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="ui-group" id="ui-menus-and-sections" aria-labelledby="ui-menus-and-sections-h">
+          <h2 id="ui-menus-and-sections-h"><span class="ui-dot" data-c="5" aria-hidden="true"></span>Menus and sections <span class="ui-n">10</span></h2>
+          <ul class="ui-grid">
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/pile-hero.webp" alt="Throwable hero: A hero whose labels drop in as pills you can throw." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">47</span><b>Throwable hero</b><span class="badge free">Free</span></p>
+              <p class="ui-l">A first screen where your skills drop in as pills, pile up under the headline and can be grabbed and thrown. The pile goes still once it settles.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/bento-grid.webp" alt="Bento grid: Tiles of different sizes for your work, with a link on hover." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">48</span><b>Bento grid</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A grid of tiles in mixed sizes, each with a colour block, a title and a link that slides in on hover. Lays out your main kinds of work on one screen.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/rate-cards.webp" alt="Rate cards: Price cards with a toggle, such as rupees or dollars." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">49</span><b>Rate cards</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Plan cards under a toggle; its highlight slides across and each price drops in fresh. Use it for your rates in two currencies, or per project and per month.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/booking-slots.webp" alt="Booking picker: Pick a day, then drag a call into a free gap." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">50</span><b>Booking picker</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A booking card for an intro call: choose a length and a day, click a free gap on the day and drag the meeting to move it. It also shows what time it will be for you. Use it on a contact page.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/spotlight-menu.webp" alt="Spotlight menu: A pill menu with a light that follows the cursor." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">51</span><b>Spotlight menu</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A pill-shaped menu for the top of your site. A soft light follows the cursor and a blue line springs to the page you're on.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/accordion-list.webp" alt="Accordion: A list that opens one answer at a time." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">52</span><b>Accordion</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A list of services or questions where one item opens at a time with a soft spring. Start with one open so visitors see how it works.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/panel-tabs.webp" alt="Panel tabs: Tabs whose content blurs out and back in as you switch." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">53</span><b>Panel tabs</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Your own tabs or buttons pick a panel, and the content blurs out and the next one settles in. Good for a How I work section or a list of services.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/direction-tabs.webp" alt="Sliding tabs: Tabs whose content slides in from the side you moved to." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">54</span><b>Sliding tabs</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A pill glides to the chosen tab while the new content slides in from that side and the box eases to its height. Handy for sorting work by kind.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/swipe-tabs.webp" alt="Swipe tabs: Tabs with a sliding pill and panels you can swipe." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">55</span><b>Swipe tabs</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Tabs whose pill slides between labels, while the panels below can be dragged sideways on a phone. Fits an about section with work, services, process and contact.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/file-drop-zone.webp" alt="File drop zone: Drop files on it or click to browse; files slide into a list." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">56</span><b>File drop zone</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A drop zone that lifts as files come over it; each chosen file slides into a list with its size and a remove button. For a brief or contact form.</p>
+            </li>
+          </ul>
+        </section>
+        <section class="ui-group" id="ui-backgrounds" aria-labelledby="ui-backgrounds-h">
+          <h2 id="ui-backgrounds-h"><span class="ui-dot" data-c="6" aria-hidden="true"></span>Backgrounds <span class="ui-n">6</span></h2>
+          <ul class="ui-grid">
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/ribbon-lines.webp" alt="Flowing lines: Fine lines that keep flowing and part around the cursor." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">57</span><b>Flowing lines</b><span class="badge free">Free</span></p>
+              <p class="ui-l">A calm ribbon of fine lines drawn on a canvas, flowing behind a section and parting around the cursor. It rests when it is off screen. Sits well behind a closing call to action.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/grid-pattern.webp" alt="Grid pattern: Thin grid lines with a few filled squares, like a layout sheet." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">58</span><b>Grid pattern</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Thin grid lines across a section, with any squares you choose filled in. Gives a page the feel of a designer's layout sheet.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/flickering-grid.webp" alt="Flickering grid: Tiny squares that flicker on and off behind your content." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">59</span><b>Flickering grid</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A grid of tiny squares, each fading in and out at random. Sits behind a call to action or a contact box and keeps the page quietly alive.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/dot-pattern.webp" alt="Dot pattern: A field of small dots behind a section. They can softly pulse." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">60</span><b>Dot pattern</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Fills a section with an even field of dots, still or softly pulsing. Fade the edges and put a headline on top for a quiet hero.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/ripple-background.webp" alt="Ripple: Rings spread from the centre and gently pulse." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">61</span><b>Ripple</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">Rings spread out from the middle of a section and pulse gently, fading towards the bottom. Puts the focus on one button, like Book a call.</p>
+            </li>
+            <li class="ui-card">
+              <span class="ui-shot"><img src="assets/ui/moving-gradient.webp" alt="Moving gradient: A faint band of colour drifts slowly behind your content." width="746" height="560" loading="lazy" decoding="async" /></span>
+              <p class="ui-top"><span class="ui-no">62</span><b>Moving gradient</b><span class="ui-chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Lifetime</span></p>
+              <p class="ui-l">A white panel with a soft wash of blue and yellow that slides from side to side. Good behind an availability note or a call to hire.</p>
+            </li>
+          </ul>
+        </section><!-- /gen:n-ui-groups -->
+    </section>
+
+    <div class="band band-lilac">
+    <section id="pieces" class="sec wrap-wide" aria-labelledby="pieces-h">
+      <div class="sec-head">
+        <h2 id="pieces-h">UI pieces</h2>
+        <p class="lead"><!-- gen:n-ui-pieces-count -->154<!-- /gen:n-ui-pieces-count --> small pieces in HTML and CSS, running live: point at one, or tap it, to see it move. Buttons, loaders, cards, toggles, text boxes, forms and more.</p>
+      </div>
+      <!-- gen:n-ui-pieces -->
+        <section class="pc-group" id="pieces-buttons" aria-labelledby="pieces-buttons-h">
+          <div class="pc-head"><h3 id="pieces-buttons-h">Buttons <span class="ui-n">25</span></h3><p>Hover and press effects for every call to action.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-tricky-baboon-12.html" title="Button 01: Download button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Download button</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-fat-zebra-11.html" title="Button 02: Soft button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Soft button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-smart-turkey-26.html" title="Button 03: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-unlucky-mayfly-5.html" title="Button 04: Animated button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-fluffy-gecko-12.html" title="Button 05: Animated button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-ordinary-starfish-54.html" title="Button 06: Animated like button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated like button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-polite-tiger-43.html" title="Button 07: Animated button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-dull-mole-49.html" title="Button 08: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-heavy-crab-27.html" title="Button 09: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-rotten-frog-52.html" title="Button 10: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-slippery-goat-18.html" title="Button 11: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-great-fish-88.html" title="Button 12: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-quiet-mayfly-12.html" title="Button 13: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-thin-owl-11.html" title="Button 14: Tactile button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Tactile button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-dangerous-bulldog-28.html" title="Button 15: Animated button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-rare-chicken-24.html" title="Button 16: Hover social button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Hover social button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-tame-squid-31.html" title="Button 17: Animated button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-ugly-parrot-58.html" title="Button 18: Like button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Like button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-quick-goose-5.html" title="Button 19: 3D button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>3D button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-wise-shrimp-26.html" title="Button 20: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-cuddly-cougar-90.html" title="Button 21: Hover black button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Hover black button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-spotty-chipmunk-79.html" title="Button 22: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-lazy-starfish-84.html" title="Button 23: Button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-unlucky-rat-66.html" title="Button 24: Animated download button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated download button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/buttons-unlucky-elephant-56.html" title="Button 25: 3D button" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>3D button</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-loaders" aria-labelledby="pieces-loaders-h">
+          <div class="pc-head"><h3 id="pieces-loaders-h">Loaders <span class="ui-n">21</span></h3><p>Spinners, bars and small animations for while things load.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-tender-swan-29.html" title="Loader 01: Black loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black loader</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-tasty-otter-13.html" title="Loader 02: 3D loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>3D loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-lucky-hound-44.html" title="Loader 03: Soft black circle loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Soft black circle loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-calm-dingo-24.html" title="Loader 04: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-quick-elephant-91.html" title="Loader 05: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-breezy-ape-20.html" title="Loader 06: Black loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-fast-cobra-20.html" title="Loader 07: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-curly-goose-54.html" title="Loader 08: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-spotty-pug-7.html" title="Loader 09: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-dangerous-horse-50.html" title="Loader 10: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-stale-bat-2.html" title="Loader 11: Gradient loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Gradient loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-rare-pug-90.html" title="Loader 12: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-weak-bobcat-68.html" title="Loader 13: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-selfish-starfish-81.html" title="Loader 14: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-fresh-panther-41.html" title="Loader 15: Black loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-plastic-tiger-87.html" title="Loader 16: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-dangerous-dolphin-42.html" title="Loader 17: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-selfish-bulldog-36.html" title="Loader 18: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-tall-snail-83.html" title="Loader 19: Loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-nasty-vampirebat-71.html" title="Loader 20: Animated loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/loaders-clever-bullfrog-59.html" title="Loader 21: Realistic black loader" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Realistic black loader</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-cards" aria-labelledby="pieces-cards-h">
+          <div class="pc-head"><h3 id="pieces-cards-h">Cards <span class="ui-n">14</span></h3><p>Project, profile and product cards.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-hot-fly-77.html" title="Card 01: Gradient card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Gradient card</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-jolly-bulldog-31.html" title="Card 02: Realistic card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Realistic card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-ugly-horse-87.html" title="Card 03: Hover card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Hover card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-wise-monkey-27.html" title="Card 04: Card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-light-liger-50.html" title="Card 05: Card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-old-dingo-81.html" title="Card 06: Weather card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Weather card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-mighty-tiger-68.html" title="Card 07: Minimal card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Minimal card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-moody-owl-18.html" title="Card 08: Soft black social card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Soft black social card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-grumpy-swan-28.html" title="Card 09: Glass card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Glass card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-young-frog-89.html" title="Card 10: Tactile card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Tactile card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-good-wasp-72.html" title="Card 11: Soft message card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Soft message card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-brown-puma-94.html" title="Card 12: Card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-plastic-goose-38.html" title="Card 13: Animated card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/cards-itchy-octopus-9.html" title="Card 14: Pricing card" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Pricing card</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-toggles" aria-labelledby="pieces-toggles-h">
+          <div class="pc-head"><h3 id="pieces-toggles-h">Toggles <span class="ui-n">23</span></h3><p>On and off switches, from plain to playful.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-splendid-panda-57.html" title="Toggle 01: Day and night switch" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Day and night switch</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-fuzzy-dog-3.html" title="Toggle 02: Tactile toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Tactile toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-neat-newt-18.html" title="Toggle 03: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-witty-fly-56.html" title="Toggle 04: Soft toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Soft toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-sweet-cow-44.html" title="Toggle 05: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-blue-zebra-2.html" title="Toggle 06: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-strong-lizard-79.html" title="Toggle 07: Dark day and night switch" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Dark day and night switch</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-evil-lion-15.html" title="Toggle 08: Glass toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Glass toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-slippery-treefrog-30.html" title="Toggle 09: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-short-dolphin-98.html" title="Toggle 10: Tactile toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Tactile toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-wonderful-dog-56.html" title="Toggle 11: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-old-falcon-20.html" title="Toggle 12: Dark day and night switch" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Dark day and night switch</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-old-grasshopper-54.html" title="Toggle 13: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-little-grasshopper-46.html" title="Toggle 14: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-evil-dragon-24.html" title="Toggle 15: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-massive-firefox-41.html" title="Toggle 16: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-lovely-firefox-94.html" title="Toggle 17: Soft toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Soft toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-silent-owl-45.html" title="Toggle 18: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-smart-fox-47.html" title="Toggle 19: Minimal toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Minimal toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-massive-snail-12.html" title="Toggle 20: Futuristic toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Futuristic toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-rude-dolphin-85.html" title="Toggle 21: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-dry-rabbit-69.html" title="Toggle 22: Toggle" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Toggle</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/toggles-quiet-elephant-56.html" title="Toggle 23: Day and night switch" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Day and night switch</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-inputs" aria-labelledby="pieces-inputs-h">
+          <div class="pc-head"><h3 id="pieces-inputs-h">Text boxes <span class="ui-n">15</span></h3><p>Search bars and text boxes with focus effects.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-calm-eel-15.html" title="Text boxe 01: Text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Text box</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-evil-chipmunk-15.html" title="Text boxe 02: Email box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Email box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-gentle-yak-43.html" title="Text boxe 03: Search box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Search box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-wise-lizard-57.html" title="Text boxe 04: 3D text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>3D text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-average-elephant-52.html" title="Text boxe 05: Gradient text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Gradient text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-afraid-rattlesnake-2.html" title="Text boxe 06: Futuristic black text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Futuristic black text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-rotten-bullfrog-77.html" title="Text boxe 07: Search box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Search box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-good-donkey-28.html" title="Text boxe 08: Black text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-silly-quail-9.html" title="Text boxe 09: Black text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-stupid-jellyfish-61.html" title="Text boxe 10: Animated text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-lovely-firefox-67.html" title="Text boxe 11: Text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-bad-mole-33.html" title="Text boxe 12: Text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-angry-dolphin-56.html" title="Text boxe 13: Dark search box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Dark search box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-stale-bobcat-33.html" title="Text boxe 14: Animated text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/inputs-foolish-panda-69.html" title="Text boxe 15: Text box" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Text box</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-checkboxes" aria-labelledby="pieces-checkboxes-h">
+          <div class="pc-head"><h3 id="pieces-checkboxes-h">Checkboxes <span class="ui-n">17</span></h3><p>Ticks that animate.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-warm-panther-74.html" title="Checkboxe 01: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-calm-wasp-75.html" title="Checkboxe 02: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-cuddly-bat-26.html" title="Checkboxe 03: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-hot-rattlesnake-30.html" title="Checkboxe 04: Dark checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Dark checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-tender-badger-3.html" title="Checkboxe 05: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-hard-eel-52.html" title="Checkboxe 06: Black checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-popular-bulldog-40.html" title="Checkboxe 07: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-big-deer-80.html" title="Checkboxe 08: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-perfect-mouse-3.html" title="Checkboxe 09: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-grumpy-panda-46.html" title="Checkboxe 10: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-strong-stingray-2.html" title="Checkboxe 11: Simple checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Simple checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-smooth-quail-14.html" title="Checkboxe 12: Animated checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-moody-sloth-42.html" title="Checkboxe 13: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-warm-dragonfly-92.html" title="Checkboxe 14: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-strange-frog-14.html" title="Checkboxe 15: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-wicked-catfish-29.html" title="Checkboxe 16: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/checkboxes-tall-octopus-55.html" title="Checkboxe 17: Checkbox" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Checkbox</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-forms" aria-labelledby="pieces-forms-h">
+          <div class="pc-head"><h3 id="pieces-forms-h">Forms <span class="ui-n">4</span></h3><p>Sign-in and short forms, styled.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/forms-empty-pug-43.html" title="Form 01: Sign-in form" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Sign-in form</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/forms-tiny-monkey-43.html" title="Form 02: Black form" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black form</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/forms-foolish-dog-36.html" title="Form 03: Form" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Form</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/forms-fluffy-robin-81.html" title="Form 04: Form" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Form</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-radios" aria-labelledby="pieces-radios-h">
+          <div class="pc-head"><h3 id="pieces-radios-h">Choice buttons <span class="ui-n">10</span></h3><p>Pick-one options with a little motion.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-black-husky-57.html" title="Choice button 01: Choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Choice buttons</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-fast-turtle-85.html" title="Choice button 02: Hover choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Hover choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-silent-liger-85.html" title="Choice button 03: Choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-cold-bobcat-20.html" title="Choice button 04: Material choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Material choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-silly-sheep-7.html" title="Choice button 05: Tactile choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Tactile choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-giant-jellyfish-3.html" title="Choice button 06: Choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-quiet-pug-68.html" title="Choice button 07: Choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-tough-deer-65.html" title="Choice button 08: Smooth choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Smooth choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-average-quail-26.html" title="Choice button 09: 3D choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>3D choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/radios-big-swan-35.html" title="Choice button 10: Choice buttons" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Choice buttons</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-tooltips" aria-labelledby="pieces-tooltips-h">
+          <div class="pc-head"><h3 id="pieces-tooltips-h">Tooltips <span class="ui-n">12</span></h3><p>Small labels that appear when you point.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-mighty-elephant-52.html" title="Tooltip 01: Animated black tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated black tooltip</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-ugly-pug-52.html" title="Tooltip 02: Simple black tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Simple black tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-rare-sloth-65.html" title="Tooltip 03: Animated tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-sweet-sloth-99.html" title="Tooltip 04: Animated tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Animated tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-bitter-skunk-14.html" title="Tooltip 05: Minimal black tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Minimal black tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-neat-emu-37.html" title="Tooltip 06: 3D tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>3D tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-nice-stingray-21.html" title="Tooltip 07: Hover tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Hover tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-angry-cat-58.html" title="Tooltip 08: Simple tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Simple tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-afraid-snail-51.html" title="Tooltip 09: Simple tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Simple tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-strong-zebra-90.html" title="Tooltip 10: Hover tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Hover tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-dry-turtle-84.html" title="Tooltip 11: Black tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Black tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/tooltips-ugly-swan-20.html" title="Tooltip 12: Simple tooltip" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Simple tooltip</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-patterns" aria-labelledby="pieces-patterns-h">
+          <div class="pc-head"><h3 id="pieces-patterns-h">Backgrounds <span class="ui-n">6</span></h3><p>CSS patterns for the back of a section.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/patterns-brown-cheetah-84.html" title="Background 01: Simple background" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Simple background</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/patterns-nice-mole-58.html" title="Background 02: Simple background" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Simple background</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/patterns-mean-emu-70.html" title="Background 03: Gradient background" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Gradient background</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/patterns-afraid-sheep-52.html" title="Background 04: Dark background" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Dark background</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/patterns-smart-ladybug-43.html" title="Background 05: Material background" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Material background</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/patterns-dry-frog-14.html" title="Background 06: Background" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Background</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section>
+        <section class="pc-group" id="pieces-notifications" aria-labelledby="pieces-notifications-h">
+          <div class="pc-head"><h3 id="pieces-notifications-h">Notifications <span class="ui-n">7</span></h3><p>Alerts and messages.</p></div>
+          <ul class="pc-grid">
+            <li class="pc">
+              <iframe src="assets/ui-pieces/notifications-smooth-seahorse-63.html" title="Notification 01: Notification" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Notification</span><span class="badge free">Free</span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/notifications-slimy-vampirebat-16.html" title="Notification 02: Notification" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Notification</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/notifications-massive-dingo-46.html" title="Notification 03: Notification" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Notification</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/notifications-fuzzy-fly-47.html" title="Notification 04: Notification" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Notification</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/notifications-gentle-octopus-87.html" title="Notification 05: Notification" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Notification</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/notifications-unlucky-bird-53.html" title="Notification 06: Notification" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Notification</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+            <li class="pc">
+              <iframe src="assets/ui-pieces/notifications-gentle-kangaroo-69.html" title="Notification 07: Notification" sandbox="" loading="lazy" tabindex="-1"></iframe>
+              <p class="pc-t"><span>Notification</span><span class="pc-lock" title="Included with lifetime access"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></p>
+            </li>
+          </ul>
+        </section><!-- /gen:n-ui-pieces -->
+      <p class="note">UI pieces from the Uiverse.io community, MIT licence. Components rewritten in plain React and CSS from open-source libraries, MIT licence.</p>
+    </section>
+    </div>
+
+    <section class="sec wrap-mid ui-get">
+      <div>
+        <h2>The whole library comes with Lifetime</h2>
+        <p class="lead">Lifetime is $499, paid once. It includes the course, the AI toolkit and this library.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-glass btn-lg" href="index.html#price" data-cta="ui-get">See pricing</a>
+        <a class="btn btn-flat btn-lg" href="course.html">See the course</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot on-green">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="productdzn.com home"><svg class="mark" aria-hidden="true" focusable="false"><use href="#logo"/></svg><span class="wm">product<b>dzn</b><i>.com</i></span></a>
+          <p>A course in AI product design, for product, UI and UX designers.</p>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><h2>Course</h2><ul><li><a href="course.html">The course</a></li><li><a href="course.html#free">Free lessons</a></li><li><a href="course.html#jobs">Jobs</a></li><li><a href="index.html#price">Pricing</a></li></ul></div>
+          <div><h2>Library</h2><ul><li><a href="toolkit.html">AI toolkit</a></li><li><a href="ui-library.html">UI library</a></li><li><a href="index.html#reviews">Reviews</a></li></ul></div>
+          <div><h2>Help</h2><ul><li><a href="index.html#faq">Questions</a></li><li><a href="index.html#faq-can-i-get-a-refund">Refund policy</a></li><li><a href="#signin">Sign in</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="foot-src">
+        <h2>Salary sources</h2>
+        <ol class="sources"><li id="src-1"><a href="https://in.indeed.com/salaries/graphic-designer-Salaries" target="_blank" rel="noopener">Indeed India, graphic designer salaries: ₹18,939 a month average base pay, 833 salaries, updated 21 Sep 2026</a></li><li id="src-2"><a href="https://www.indeed.com/salaries/product-designer-Salaries" target="_blank" rel="noopener">Indeed, product designer salaries in the United States: $148,469 a year average base pay, 3.2k salaries, updated 29 Nov 2026</a></li><li id="src-3"><a href="https://interviewstack.io/blog/how-ai-is-changing-product-designer-2026" target="_blank" rel="noopener">InterviewStack, 652 US product designer job postings, 2026: roles that ask for AI skills list a $185,000 median base against $151,500</a></li></ol>
+      </div>
+      <div class="foot-bar">
+        <span>© productdzn.com 2026</span>
+        <span>Type and components from <a href="https://design.how/systems/glaze" target="_blank" rel="noopener">Glaze</a> by design.how, MIT licence</span>
+        <label class="switch inspect-sw" title="Shift + I">
+          <input type="checkbox" role="switch" data-inspect-toggle />
+          <span class="sw-track" aria-hidden="true"></span>
+          <span>Inspect mode</span>
+          <span class="sw-k" aria-hidden="true"><kbd class="kbd sym">⇧</kbd><kbd class="kbd">I</kbd></span>
+        </label>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="cmdk" aria-label="Search the course">
+    <div class="cmdk-shell">
+      <div class="cmdk-panel">
+        <div class="cmdk-in">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search lessons, modules and tools" data-cmdk-input />
+          <kbd class="kbd">Esc</kbd>
+        </div>
+        <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results" data-cmdk-list></div>
+      </div>
+      <div class="cmdk-foot"><span><kbd class="kbd sym">↑</kbd><kbd class="kbd sym">↓</kbd> move</span><span><kbd class="kbd sym">↵</kbd> open</span><span class="cmdk-count" data-cmdk-count></span></div>
+    </div>
+  </dialog>
+
+  <dialog class="player" aria-labelledby="pl-title">
+    <div class="pl-shell">
+      <div class="pl-video"><video controls playsinline></video></div>
+      <div class="pl-side">
+        <div class="pl-top"><p class="pl-meta" data-p-meta></p><button type="button" class="icon-btn" data-close aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+        <h2 id="pl-title" data-p-title></h2>
+        <div class="pl-ch" data-p-chapters></div>
+        <a class="btn btn-flat btn-sm" href="course.html#free">All 28 free lessons</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="assets/site.js?v=37ad4b95" defer></script>
+</body>
+</html>

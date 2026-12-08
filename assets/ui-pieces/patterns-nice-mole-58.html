@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simple background</title><style>html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center;background:#fff;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}</style><style>.container {
+  width: 100%;
+  height: 100%;
+  --size: 80px; /* control the size */
+  --color: #94e0ff;
+
+  background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 40%,
+      #94e0ff 41%,
+      #94e0ff 60%,
+      transparent 61%,
+      transparent 100%
+    ),
+    linear-gradient(
+      45deg,
+      #94e0ff 25%,
+      transparent 25%,
+      transparent 50%,
+      #94e0ff 50%,
+      #94e0ff 75%,
+      transparent 75%,
+      transparent
+    );
+  background-size: var(--size) var(--size);
+}</style></head><body><div class="container"></div></body></html>
