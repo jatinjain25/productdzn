@@ -1,6 +1,12 @@
 // productdzn: interactions.
 // Command menu (⌘K), lesson player, plan builder, AI pattern demos, curriculum and toolkit filters, inspect mode.
 // Component behaviour follows Glaze from design.how (MIT): roving radios, one open disclosure, toasts that confirm.
+
+// Lesson pages sit one folder down (lessons/). They reach the site's own files through this prefix: "" on the top
+// pages, "../" on a lesson page. Read from this script's own address, so no page has to say where it is.
+const SITE_ROOT = (document.querySelector('script[src*="assets/site.js"]')?.getAttribute("src") || "").replace(/assets\/site\.js.*$/, "");
+const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -151,7 +157,7 @@
   let sel = 0;
   const loadIndex = async () => {
     if (INDEX) return INDEX;
-    try { INDEX = await (await fetch("assets/search.json")).json(); }
+    try { INDEX = await (await fetch(SITE_ROOT + "assets/search.json")).json(); }
     catch { INDEX = { pages: [], modules: [], lessons: [], kit: [] }; }
     return INDEX;
   };
@@ -179,17 +185,17 @@
   const kitGrid = $("[data-kit-grid]");
   const act = (it) => {
     if (!it) return;
-    if (it.kind === "lesson" && it.x.f && LESSONS[it.x.id]) { cmdk.close(); openLesson(it.x.id); return; }
+    if (it.kind === "lesson" && !it.x.u && it.x.f && LESSONS[it.x.id]) { cmdk.close(); openLesson(it.x.id); return; }
     if (it.kind === "kit" && kitGrid) { cmdk.close(); openKit?.(it.x.s); return; }
     cmdk.close();
-    location.href = it.href;
+    location.href = atRoot(it.href);
   };
   const renderCmdk = () => {
     const raw = cin.value.trim();
     const q = norm(raw).split(/\s+/).filter(Boolean);
     const I = INDEX;
     const groups = [];
-    const lessonHref = (l) => `course.html#lesson-${l.id.replace(".", "-")}`;
+    const lessonHref = (l) => l.u || `course.html#lesson-${l.id.replace(".", "-")}`;
     if (!q.length) {
       groups.push(["Go to", I.pages.slice(0, 5).map((x) => ({ kind: "page", x, href: x.u }))]);
       groups.push(["Free lessons to start with", I.lessons.filter((l) => l.f).filter((_, i) => [0, 7, 19, 20].includes(i)).map((x) => ({ kind: "lesson", x, href: lessonHref(x) }))]);
@@ -584,7 +590,7 @@
   };
   const table = (t) => `<div class="rd-table"><table><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   let data = null;
-  const load = () => (data ||= fetch("assets/read.json").then((r) => r.json()).catch(() => (data = null)));
+  const load = () => (data ||= fetch(SITE_ROOT + "assets/read.json").then((r) => r.json()).catch(() => (data = null)));
   const show = async (id) => {
     q("[data-rd-meta]").textContent = `Lesson ${id}`;
     q("[data-rd-title]").textContent = "";
@@ -626,4 +632,86 @@
     bar.querySelectorAll("[data-region]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     cards.forEach((c) => (c.hidden = b.dataset.region !== "all" && c.dataset.region !== b.dataset.region));
   });
+})();
+
+// ---------- a lesson's own page: chapters, the check, and lessons marked done ----------
+(() => {
+  const page = document.querySelector("[data-lesson-page]");
+  if (!page) return;
+  const KEY = "pdz:done";
+  const video = page.querySelector("[data-lp-video]");
+
+  // The lesson list on the left scrolls itself (not the page) so this lesson sits in view.
+  const side = page.querySelector(".lp-side"), here = side?.querySelector('a[aria-current="page"]');
+  if (side && here && side.scrollHeight > side.clientHeight) {
+    const top = here.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+    side.scrollTop = Math.max(0, top - side.clientHeight / 3);
+  }
+
+  // Chapters: a chip jumps the video to its point; the chip for the part playing now stays dark.
+  const chips = [...page.querySelectorAll("[data-seek]")];
+  chips.forEach((b) => b.addEventListener("click", () => {
+    if (!video) return;
+    video.currentTime = Number(b.dataset.seek);
+    video.play().catch(() => {});
+  }));
+  if (video && chips.length) {
+    video.addEventListener("timeupdate", () => {
+      const t = video.currentTime;
+      let on = chips[0];
+      chips.forEach((b) => { if (Number(b.dataset.seek) <= t + 0.25) on = b; });
+      chips.forEach((b) => b.setAttribute("aria-current", String(b === on)));
+    });
+  }
+
+  // The check: pick an answer, see whether it was right and why. One try per question.
+  page.querySelectorAll("[data-ck]").forEach((q) => {
+    q.addEventListener("click", (e) => {
+      const o = e.target.closest(".ck-o");
+      if (!o || q.classList.contains("is-done")) return;
+      q.classList.add("is-done");
+      const right = o.dataset.ok === "1";
+      o.classList.add(right ? "is-right" : "is-wrong");
+      q.querySelectorAll('.ck-o[data-ok="1"]').forEach((x) => x.classList.add("is-right"));
+      q.querySelectorAll(".ck-o").forEach((x) => x.setAttribute("aria-disabled", "true"));
+      const why = q.querySelector(".ck-why");
+      why.querySelector("[data-ck-res]").textContent = right ? "Right." : "Not quite.";
+      why.hidden = false;
+    });
+  });
+
+  // Done: kept in this browser only, until accounts exist. Ticks show in the lesson list on the left.
+  const read = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { return new Set(); } };
+  const paint = () => {
+    const done = read();
+    page.querySelectorAll("[data-lid]").forEach((a) => a.classList.toggle("is-done", done.has(a.dataset.lid)));
+    page.querySelectorAll("[data-done-count]").forEach((n) => (n.textContent = String(done.size)));
+    page.querySelectorAll("[data-done]").forEach((b) => {
+      const on = done.has(b.dataset.done);
+      b.setAttribute("aria-pressed", String(on));
+      b.querySelector("span").textContent = on ? "Done" : "Mark as done";
+    });
+  };
+  page.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-done]");
+    if (!b) return;
+    const done = read();
+    done.has(b.dataset.done) ? done.delete(b.dataset.done) : done.add(b.dataset.done);
+    try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch {}
+    paint();
+  });
+  paint();
+
+  // Watch, Read, Check: the tab for the part on screen stays selected.
+  const beats = [...page.querySelectorAll(".lp-beats a")];
+  if (beats.length && "IntersectionObserver" in window) {
+    const parts = beats.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const io = new IntersectionObserver((es) => {
+      es.forEach((en) => {
+        if (!en.isIntersecting) return;
+        beats.forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === `#${en.target.id}`)));
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    parts.forEach((p) => io.observe(p));
+  }
 })();
