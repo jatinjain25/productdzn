@@ -479,7 +479,12 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
   const isIns = (el) => el.closest?.(".ins-box, .ins-tip, .ins-chip");
   const show = (el) => {
     const cs = getComputedStyle(el);
-    const r = el.getBoundingClientRect();
+    // The site is drawn at 75% on laptops (html { zoom }): rects come back in screen px, but the boxes are
+    // placed inside the zoomed page, so divide by the zoom. The tooltip still reports the design sizes.
+    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const b = el.getBoundingClientRect();
+    const r = { left: b.left / z, top: b.top / z, bottom: b.bottom / z, width: b.width / z, height: b.height / z };
+    const vw = innerWidth / z, vh = innerHeight / z;
     const pad = [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map((v) => Math.round(parseFloat(v)));
     Object.assign(box.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderWidth: pad.map((p) => `${p}px`).join(" ") });
     const fam = cs.fontFamily.split(",")[0].replace(/["']/g, "");
@@ -498,8 +503,8 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
     const tw = tip.offsetWidth;
     const th = tip.offsetHeight;
     let top = r.bottom + 8;
-    if (top + th > innerHeight - 8) top = Math.max(8, r.top - th - 8);
-    const left = Math.min(Math.max(8, r.left), innerWidth - tw - 8);
+    if (top + th > vh - 8) top = Math.max(8, r.top - th - 8);
+    const left = Math.min(Math.max(8, r.left), vw - tw - 8);
     Object.assign(tip.style, { left: `${left}px`, top: `${top}px` });
   };
   const onMove = (e) => {

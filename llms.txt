@@ -11,7 +11,7 @@
 - Who it is for: product designers, UI and UX designers, people moving into product design, and developers and founders who design their own products
 - Outcomes: an AI workflow designed in Figma, a coded prototype on a live link, a before-and-after case study, a published portfolio and a certificate
 - Free: 28 lessons to watch and read in full, no card needed
-- Plans: Monthly (the course) or Lifetime, $499 once (the course, the AI toolkit and the UI library); refunds within 2 days of payment
+- Plans: Monthly, $15 a month, or Quarterly, $30 every 3 months (the course); or Lifetime, $139 once (the course, the AI toolkit and the UI library); refunds within 2 days of payment
 
 ## Pages
 - [Home](https://productdzn.com/): what the course teaches, what you ship, who it is for, reviews, pricing and questions
