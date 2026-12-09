@@ -11,6 +11,13 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
+  // Jobs, pricing, what you get and the reviews moved off the course page (2026-12-09). Old links still land.
+  if (/(^|\/)course(\.html)?$/.test(location.pathname)) {
+    const MOVED = { "#jobs": "jobs.html", "#price": "pricing.html", "#included": "pricing.html#included", "#reviews": "pricing.html#reviews" };
+    const moved = () => { const to = MOVED[location.hash]; if (to) location.replace(to); return !!to; };
+    addEventListener("hashchange", moved);
+    if (moved()) return;
+  }
   root.classList.remove("no-js");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
@@ -62,7 +69,7 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
     try { el = document.querySelector(h); } catch { return; }
     if (!el) return;
     let d = el.tagName === "DETAILS" ? el : el.closest("details");
-    if (!d) return;
+    if (!d && !el.classList.contains("lrow")) return;
     while (d) { d.open = true; d = d.parentElement?.closest("details"); }
     const ld = el.classList.contains("lrow") && el.querySelector("details.ld");
     if (ld) ld.open = true;
@@ -343,13 +350,14 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
     });
   });
 
-  // ---------- curriculum: search, free only, phase in view ----------
+  // ---------- curriculum: search, free only, the module in view, list or grid ----------
+  // Modules are <section class="mod"> since 2026-12-09; <details class="mod"> still works.
   const cq = $("[data-cur-q]");
   const cfree = $("[data-cur-free]");
   let applyCur = null;
   if (cq && cfree) {
     const rows = $$(".lrow");
-    const mods = $$("details.mod");
+    const mods = $$(".mod[id^='module-']");
     const phases = $$("section.phase");
     const count = $("[data-cur-count]");
     const empty = $("[data-cur-empty]");
@@ -368,10 +376,24 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
       mods.forEach((m) => {
         const any = $$(".lrow", m).some((r) => !r.hidden);
         m.hidden = on && !any;
-        if (on) m.open = any;
-        else if (was) m.open = opened.get(m);
+        if (m.tagName === "DETAILS") {
+          if (on) m.open = any;
+          else if (was) m.open = opened.get(m);
+        }
+        // the module's line in the tree hides, its tile in the structure grid dims
+        const num = m.id.slice(7);
+        $$(`.ct-mods [data-mod="${num}"]`).forEach((li) => (li.hidden = m.hidden));
+        $$(`.cs-tile[data-mod="${num}"]`).forEach((t) => {
+          t.toggleAttribute("data-off", m.hidden);
+          if (m.hidden) { t.setAttribute("aria-disabled", "true"); t.tabIndex = -1; }
+          else { t.removeAttribute("aria-disabled"); t.removeAttribute("tabindex"); }
+        });
       });
-      phases.forEach((p) => (p.hidden = on && !$$("details.mod", p).some((m) => !m.hidden)));
+      phases.forEach((p) => {
+        p.hidden = on && !$$(".mod", p).some((m) => !m.hidden);
+        const li = $(`.ctree > li[data-ph="${p.dataset.ph}"]`);
+        if (li) li.hidden = p.hidden;
+      });
       count.textContent = n;
       empty.hidden = n > 0;
       was = on;
@@ -387,15 +409,43 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
     freeFromHash();
     addEventListener("hashchange", freeFromHash);
   }
-  const phaseLinks = $$(".phase-nav a");
-  if (phaseLinks.length && "IntersectionObserver" in window) {
-    const byId = new Map(phaseLinks.map((a) => [a.getAttribute("href").slice(1), a]));
+  // The tree on the left follows the module on screen. It scrolls itself, never the page.
+  const tree = $(".ctree");
+  if (tree && "IntersectionObserver" in window) {
+    const side = tree.closest(".cur-side");
+    const byId = new Map($$(".ct-mods a", tree).map((a) => [a.getAttribute("href").slice(1), a]));
+    let on = null;
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      phaseLinks.forEach((a) => a.classList.remove("on"));
-      byId.get(e.target.id)?.classList.add("on");
-    }), { rootMargin: "-30% 0px -60% 0px" });
-    $$("section.phase").forEach((s) => io.observe(s));
+      const a = byId.get(e.target.id);
+      if (!a || a === on) return;
+      on?.classList.remove("on");
+      on?.removeAttribute("aria-current");
+      a.classList.add("on");
+      a.setAttribute("aria-current", "location");
+      on = a;
+      const d = a.closest("details");
+      if (d && !d.open) d.open = true;
+      if (side && side.scrollHeight > side.clientHeight) {
+        const top = a.getBoundingClientRect().top - side.getBoundingClientRect().top;
+        if (top < 24 || top > side.clientHeight - 48) side.scrollTop = Math.max(0, side.scrollTop + top - side.clientHeight / 3);
+      }
+    }), { rootMargin: "-20% 0px -70% 0px" });
+    $$(".mod[id^='module-']").forEach((m) => io.observe(m));
+  }
+  // Lessons as cards or as rows. The choice is kept for the next visit.
+  const viewSeg = $("[data-cur-view]");
+  const curBody = $(".cur-body");
+  if (viewSeg && curBody) {
+    const KEY = "pdz:cur-view";
+    const r = radios(viewSeg, (b) => {
+      curBody.dataset.view = b.dataset.view;
+      try { localStorage.setItem(KEY, b.dataset.view); } catch {}
+    });
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    const b = r.buttons.find((x) => x.dataset.view === saved);
+    if (b && b.getAttribute("aria-checked") !== "true") r.pick(b);
   }
 
   // ---------- toolkit: filter, search, free only, detail sheet ----------
@@ -446,7 +496,7 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
           does +
           (d.blocks || []).map((b, i) => `<div class="code shell"><div class="code-h"><span>${esc(b.label)}</span><button type="button" class="btn btn-flat btn-xs" data-copy="${i}">Copy</button></div><pre class="panel"><code>${esc(b.code)}</code></pre>${b.note ? `<p class="code-note">${esc(b.note)}</p>` : ""}</div>`).join("") +
           (d.steps?.length ? `<h3>How to use it</h3><ol>${d.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "")
-        : does + `<div class="lock"><b>Included when you enroll</b><p>Every tool in the toolkit comes with the course: the files, the prompts and the steps to use them.</p><a class="btn btn-glass btn-sm" href="index.html#price">Enroll · $499</a></div>`;
+        : does + `<div class="lock"><b>Included when you enroll</b><p>Every tool in the toolkit comes with the course: the files, the prompts and the steps to use them.</p><a class="btn btn-glass btn-sm" href="${atRoot("pricing.html")}">See pricing</a></div>`;
       $("[data-kd-body]", sheet).innerHTML = body;
       if (!sheet.open) sheet.showModal();
       $(".sheet-in", sheet).scrollTop = 0;
@@ -637,6 +687,107 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
     bar.querySelectorAll("[data-region]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     cards.forEach((c) => (c.hidden = b.dataset.region !== "all" && c.dataset.region !== b.dataset.region));
   });
+})();
+
+// ---------- jobs page: today's top 10, live from the job boards ----------
+// /api/jobs answers from the edge (refreshed every 6 hours). If it can't, the saved list in assets/jobs-today.json
+// shows instead, labelled with its date. Cards are built with textContent only, and a link is kept only if it is https.
+(() => {
+  const list = document.querySelector("[data-jobs-today]");
+  if (!list) return;
+  const dateEl = document.querySelector("[data-jobs-date]");
+  const updEl = document.querySelector("[data-jobs-upd]");
+  const noteEl = document.querySelector("[data-jobs-note]");
+  const sprite = (document.querySelector('use[href*="icons.svg"]')?.getAttribute("href") || atRoot("assets/icons.svg")).split("#")[0];
+  const NS = "http://www.w3.org/2000/svg";
+
+  const good = (d) => d && Array.isArray(d.jobs) && d.jobs.length > 0 && !Number.isNaN(Date.parse(d.generated_at));
+  const load = async (url, ms) => {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctl.signal, headers: { accept: "application/json" } });
+      if (!r.ok) throw new Error(String(r.status));
+      const d = await r.json();
+      if (!good(d)) throw new Error("empty");
+      return d;
+    } finally { clearTimeout(t); }
+  };
+  const https = (u) => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; } };
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const icon = (id) => {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("class", "ico-l");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("focusable", "false");
+    const u = document.createElementNS(NS, "use");
+    u.setAttribute("href", `${sprite}#${id}`);
+    s.append(u);
+    return s;
+  };
+  const fact = (id, text, cls) => { const li = el("li", cls); li.append(icon(id), el("span", null, text)); return li; };
+  const posted = (iso) => {
+    const days = Math.floor((Date.now() - Date.parse(iso)) / 864e5);
+    return days <= 0 ? "Posted today" : days === 1 ? "Posted yesterday" : days < 14 ? `Posted ${days} days ago` : `Posted ${Math.round(days / 7)} weeks ago`;
+  };
+  const longDate = (d) => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+  const card = (j, i) => {
+    const li = el("li", "jt-card");
+    li.dataset.c = String((i % 6) + 1);
+    const top = el("div", "jt-top");
+    top.append(el("span", "jt-rank", String(i + 1).padStart(2, "0")));
+    if (typeof j.logo === "string" && /^assets\/jobs\/[a-z0-9.-]+\.png$/.test(j.logo)) {
+      const img = el("img", "jt-logo");
+      Object.assign(img, { src: atRoot(j.logo), alt: "", width: 44, height: 44, loading: "lazy", decoding: "async" });
+      top.append(img);
+    } else {
+      const m = el("span", "jt-mono", String(j.company || "?").trim().charAt(0).toUpperCase());
+      m.setAttribute("aria-hidden", "true");
+      top.append(m);
+    }
+    const co = el("p", "jt-co");
+    co.append(el("b", null, j.company), el("span", null, posted(j.posted_at)));
+    top.append(co);
+    if (j.new_today) top.append(el("span", "jt-new", "New today"));
+    const h = el("h3", "jt-t", j.title);
+    const facts = el("ul", "jt-facts");
+    const where = [j.location, j.workplace && !String(j.location).toLowerCase().includes(j.workplace.toLowerCase()) ? j.workplace : ""].filter(Boolean).join(" · ");
+    if (where) facts.append(fact("u-pin", where));
+    facts.append(j.salary ? fact("u-cash", j.salary, "jt-pay") : fact("u-cash", "Salary not posted", "jt-nopay"));
+    li.append(top, h, facts);
+    if (j.summary) li.append(el("p", "jt-s", j.summary));
+    const href = https(j.url) || https(j.apply_url);
+    if (href) {
+      const a = el("a", "jt-go");
+      Object.assign(a, { href, target: "_blank", rel: "noopener noreferrer" });
+      a.append(el("span", null, "View the job and apply"), el("span", "sr-only", ` (${j.company}, opens in a new tab)`), icon("u-ext"));
+      li.append(a);
+    }
+    return li;
+  };
+
+  const show = (d, live) => {
+    list.replaceChildren(...d.jobs.slice(0, 10).map(card));
+    list.setAttribute("aria-busy", "false");
+    const g = new Date(d.generated_at);
+    if (dateEl) { dateEl.textContent = longDate(g); dateEl.setAttribute("datetime", d.generated_at.slice(0, 10)); }
+    if (updEl) updEl.textContent = live
+      ? `Updated ${g.toISOString().slice(11, 16)} UTC from the companies’ own job boards`
+      : `Saved list from ${longDate(g)}. The live list will be back soon.`;
+  };
+  (async () => {
+    try { show(await load("/api/jobs", 8000), true); return; } catch {}
+    try { show(await load(atRoot("assets/jobs-today.json"), 8000), false); return; } catch {}
+    list.replaceChildren();
+    list.setAttribute("aria-busy", "false");
+    if (noteEl) noteEl.textContent = "Today’s list couldn’t load. The hand-picked posts below are a good place to start.";
+  })();
 })();
 
 // ---------- a lesson's own page: chapters, the check, and lessons marked done ----------
