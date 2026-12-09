@@ -37,7 +37,7 @@ const BOARDS = [
 ];
 const TOP = new Set(["OpenAI", "Anthropic", "Figma", "Stripe", "Linear", "Notion", "Perplexity"]);
 // Logos the site already has in assets/jobs/ (the hand-picked posts use them). Others get a monogram.
-const LOGOS = new Set(["anthropic.com", "figma.com", "meesho.com", "notion.com", "openai.com", "perplexity.ai", "pinterest.com", "ramp.com", "razorpay.com", "sarvam.ai"]);
+const LOGOS = new Set(["airbnb.com", "anthropic.com", "cred.club", "discord.com", "duolingo.com", "figma.com", "linear.app", "meesho.com", "notion.com", "openai.com", "perplexity.ai", "pinterest.com", "ramp.com", "razorpay.com", "replit.com", "sarvam.ai", "stripe.com", "vercel.com"]);
 
 const KEEP = /\b(product|ux|ui|ai|interaction|experience)[\s/,&-]*designer\b|\bproduct design\b/i;
 const DROP = /\b(intern|internship|apprentice|director|manager|head of|vp|brand|graphic|motion|visual|production|marketing|design engineer|engineer|researcher|recruit\w*)\b/i;

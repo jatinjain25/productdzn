@@ -1534,17 +1534,6 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
 .pt-chips b { font-size: 30px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .pteaser .cta-row { grid-column: 1 / -1; margin-top: 0; }
 
-/* ---------- the hero: a soft wash of the six colours ---------- */
-.hero { position: relative; isolation: isolate; }
-.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -40px; pointer-events: none;
-  background:
-    radial-gradient(34% 46% at 14% 34%, rgb(242 212 207 / .9), transparent 72%),
-    radial-gradient(30% 42% at 86% 30%, rgb(201 215 236 / .95), transparent 72%),
-    radial-gradient(32% 40% at 30% 92%, rgb(243 227 166 / .7), transparent 70%),
-    radial-gradient(30% 40% at 74% 90%, rgb(169 218 214 / .75), transparent 70%),
-    radial-gradient(26% 34% at 52% 12%, rgb(220 207 242 / .7), transparent 70%); }
-.ph-dots { display: flex; justify-content: center; gap: 6px; margin-top: 26px; }
-.ph-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--ph); box-shadow: inset 0 0 0 1px rgb(10 10 10 / .12); }
 
 /* ---------- course page ---------- */
 .cp-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 64px; align-items: center; }
@@ -1785,98 +1774,85 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
 }
 
 /* =====================================================================
-   Colour v2: pastels (2026-12-09). Colour comes back, everywhere (asked for on 9 Dec: "it looks too black and
-   white"). Six soft fields, one per phase, used the same way on every page: the field for cards and headers,
-   a wash for quieter surfaces, and a deep shade of the same colour for icons, numbers and tags. Text stays ink.
-   This reverses the "Clean" block above (2026-12-08), which turned every colour to grey; that block and the
-   blue / violet / teal touches are kept for their history and overridden here. Green stays for buying.
-   Contrast (WCAG, checked 2026-12-09): ink on every field 12.9 : 1 or more, each deep shade on its field 5.2 : 1
-   or more and on its wash 6.8 : 1 or more. The 64% grey for secondary text falls to 4.4 : 1 on aqua, so inside a
-   coloured surface it darkens to 74%.
+   Mono (2026-12-09, later): the colour comes out again, everywhere. Asked for on 9 Dec, after the pastels:
+   "I don't want so many colours on every section and every card." This replaces the pastel block that stood here.
+   Black, white and greys. Cards are white with a hairline, icons are ink with no tile of colour behind them,
+   company logos keep their own colours on white, and the only colour left is green on the buttons that take
+   payment (the founder's rule from 8 Dec). The founder's blue, violet and teal touches go to ink as well.
    ===================================================================== */
 :root {
-  --ph-1: #f2d4cf; --ph-1-wash: #fbefec; --ph-1-deep: #8e3426;   /* blush:  Design foundations */
-  --ph-2: #cfd8c4; --ph-2-wash: #f1f4ec; --ph-2-deep: #3b5428;   /* sage:   AI foundations */
-  --ph-3: #f3e3a6; --ph-3-wash: #fcf7e4; --ph-3-deep: #6e5200;   /* butter: Discover and define */
-  --ph-4: #c9d7ec; --ph-4-wash: #eff3fa; --ph-4-deep: #284a80;   /* powder: Design AI experiences */
-  --ph-5: #a9dad6; --ph-5-wash: #e8f5f4; --ph-5-deep: #135a54;   /* aqua:   Build and test */
-  --ph-6: #dccff2; --ph-6-wash: #f4f0fb; --ph-6-deep: #553797;   /* lilac:  Prove it and get hired */
+  --blue: var(--ink); --violet: var(--ink); --teal: var(--ink); --teal-text: var(--ink); --focus: rgb(10 10 10 / .8);
+  --ph-1: var(--paper); --ph-2: var(--paper); --ph-3: var(--paper); --ph-4: var(--paper); --ph-5: var(--paper); --ph-6: var(--paper);
+  --ph-1-wash: var(--paper); --ph-2-wash: var(--paper); --ph-3-wash: var(--paper); --ph-4-wash: var(--paper); --ph-5-wash: var(--paper); --ph-6-wash: var(--paper);
+  --ph-1-deep: var(--ink); --ph-2-deep: var(--ink); --ph-3-deep: var(--ink); --ph-4-deep: var(--ink); --ph-5-deep: var(--ink); --ph-6-deep: var(--ink);
+  /* the quietest grey was 52% ink, 3.9 : 1 on white; at 60% it passes AA */
+  --text-3: rgb(10 10 10 / .6);
 }
-/* The hooks, declared again so they win over Clean's grey ones. data-c (toolkit groups, job cards, logos) takes the
-   same six. */
-[data-ph="1"], [data-c="1"] { --ph: var(--ph-1); --ph-wash: var(--ph-1-wash); --ph-deep: var(--ph-1-deep); }
-[data-ph="2"], [data-c="2"] { --ph: var(--ph-2); --ph-wash: var(--ph-2-wash); --ph-deep: var(--ph-2-deep); }
-[data-ph="3"], [data-c="3"] { --ph: var(--ph-3); --ph-wash: var(--ph-3-wash); --ph-deep: var(--ph-3-deep); }
-[data-ph="4"], [data-c="4"] { --ph: var(--ph-4); --ph-wash: var(--ph-4-wash); --ph-deep: var(--ph-4-deep); }
-[data-ph="5"], [data-c="5"] { --ph: var(--ph-5); --ph-wash: var(--ph-5-wash); --ph-deep: var(--ph-5-deep); }
-[data-ph="6"], [data-c="6"] { --ph: var(--ph-6); --ph-wash: var(--ph-6-wash); --ph-deep: var(--ph-6-deep); }
-[data-ph], [data-c] { --c: var(--ph); --ph-ink: var(--ink); --ic: var(--ph-deep); --ic-t: var(--ph-deep); }
-/* The quietest grey (labels, counts, the ".com") was 52% ink: 3.9 : 1 on white, under the 4.5 : 1 that small text
-   needs. At 60% it passes on white, on the light grey fields and on every wash. */
-:root { --text-3: rgb(10 10 10 / .6); }
+[data-ph], [data-c] { --ph: var(--paper); --ph-wash: var(--paper); --ph-deep: var(--ink); --ph-ink: var(--ink); --c: var(--field); --ic: var(--ink); --ic-t: var(--text-3); }
+.cphases li, .ship li, .who li, .kit-jobs li, .rq, .personas li { --ic: var(--ink); --ic-t: var(--text-3); }
+::selection { background: rgb(10 10 10 / .12); color: var(--ink); }
 
-/* Anything on a colour field: secondary text a little darker, hairlines a little stronger, "Free" on white. */
-.pcard, .ship-cards li, .who-cards li, .pteaser, .phase-head, .cs-tile, .cur-body .la, .cur-body[data-view="list"] .lessons, .cur-links a,
-.pp-life, .pp-row, .jt-card, .apply-steps li, .jcard, .kit[data-c], .rq, .foot-light {
-  --text-2: rgb(10 10 10 / .74); --text-3: rgb(10 10 10 / .66); --line: rgb(10 10 10 / .12); --line-faint: rgb(10 10 10 / .08); }
-.cur-body .la .badge.free, .pcard .badge.free, .jcard .badge.free, .kit[data-c] .badge.free { background: #fff; color: var(--teal-text); box-shadow: inset 0 0 0 1px rgb(13 148 136 / .35); }
-/* The green buy button keeps a dark ring on a pastel so its edge still shows (non-text contrast). */
-.pteaser .btn-buy, .pteaser a.btn[href$="pricing.html"], .pp-life .btn-buy, .pp-row .btn-buy { box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 0 0 1px rgb(0 0 0 / .45), 0 1px 2px rgb(0 0 0 / .12); }
+/* cards: white, a hairline, a grey wash on hover */
+.pcard, .ship-cards li, .who-cards li, .pteaser, .phase .phase-head, .cs-tile, .cur-body[data-view="grid"] .la,
+.cur-body[data-view="list"] .lessons, .cur-links a, .pp-life, .pp-row, .getgrid li, .jt-card, .apply-steps li, .jcard {
+  background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.cs-tile:hover, .cur-body[data-view="grid"] .la:hover, .cur-links a:hover { background: var(--wash); }
+.pp-life { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.jt-card.is-skel { background: var(--wash); box-shadow: none; }
 
-/* the nav: the page you're on sits on a soft field */
-.nav-links a[aria-current="page"] { background: var(--ph-4-wash); }
-.eyebrow { background: rgb(255 255 255 / .8); }
+/* icon tiles: no fill, a hairline, an ink icon */
+.pc-cover, .pc-cover::before, .ship-cards .ship-i, .who-cards li .ico-l, .phase .ph-tile, .mod-i, .cs-tile .cs-i, .cur-links .ico-l, .apply-steps li::before {
+  background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-control); --duo-o: .12; }
+.pc-mods li::before { color: var(--text-3); }
+.pc-meta, .pt-chips li { background: var(--wash); }
+.oc-i, .ico-l { --duo-o: .12; }
 
-/* reviews: the six washes, and the stronger fields where the black cards were */
-.rq { box-shadow: none; }
-.rq:nth-child(6n+1) { background: var(--ph-1-wash); } .rq:nth-child(6n+2) { background: var(--ph-4); }
-.rq:nth-child(6n+3) { background: var(--ph-3-wash); } .rq:nth-child(6n+4) { background: var(--ph-6); }
-.rq:nth-child(6n+5) { background: var(--ph-5-wash); } .rq:nth-child(6n) { background: var(--ph-2); }
-.rq-ink { color: #0a0a0a; --ink: #0a0a0a; --text-1: rgb(10 10 10 / .86); --text-2: rgb(10 10 10 / .74); --line-control: rgb(10 10 10 / .18); }
-.rq .av, .rq-ink .av, .band .rq .av, .band .rq-ink .av { background: rgb(255 255 255 / .75); color: #0a0a0a; }
-.rq blockquote strong { color: #0a0a0a; }
+/* the hero is plain white again (the pastel wash and the six dots are gone) */
+.ph-dots { display: none; }
+.eyebrow .dot { background: var(--ink); }
 
-/* logos run on soft pills of the six colours */
-.logos-plain .lg[data-c] { background: var(--ph-wash); height: 52px; padding: 0 22px; }
-
-/* toolkit and UI library: the group colours come back */
-.chip[data-c]::before, .kit[data-c] .kit-g::before { display: inline-block; background: var(--ph); box-shadow: inset 0 0 0 1px rgb(10 10 10 / .14); }
-.chip[data-c][aria-pressed="true"] { background: var(--ph); color: #0a0a0a; box-shadow: inset 0 0 0 1px rgb(10 10 10 / .18); }
-.chip[data-c][aria-pressed="true"] span { color: rgb(10 10 10 / .66); }
-.chip[data-c][aria-pressed="true"]::before { background: var(--ph-deep); box-shadow: none; }
-.ui-dot { display: block; background: var(--ph); box-shadow: inset 0 0 0 1px rgb(10 10 10 / .14); }
-.kit[data-c] { background: var(--ph-wash); box-shadow: inset 0 0 0 1px rgb(10 10 10 / .05); }
-@media (hover: hover) { .kit[data-c]:hover { background: var(--ph); box-shadow: inset 0 0 0 1px rgb(10 10 10 / .1); } }
-.kit-jobs li:nth-child(6n+1) { --ic: var(--ph-1-deep); } .kit-jobs li:nth-child(6n+2) { --ic: var(--ph-2-deep); } .kit-jobs li:nth-child(6n+3) { --ic: var(--ph-3-deep); }
-.kit-jobs li:nth-child(6n+4) { --ic: var(--ph-4-deep); } .kit-jobs li:nth-child(6n+5) { --ic: var(--ph-5-deep); } .kit-jobs li:nth-child(6n) { --ic: var(--ph-6-deep); }
-
-/* what you get (pricing page) */
-.getgrid li { background: var(--ph-4-wash); box-shadow: inset 0 0 0 1px rgb(10 10 10 / .05); }
-.getgrid li.get-life .get-who { background: var(--ph-6); color: var(--ph-6-deep); }
-.getgrid li.get-life { background: var(--ph-6-wash); }
+/* small marks */
+.badge.free, .lchip.is-free { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.lchip.is-free:hover { background: var(--ink); color: #fff; box-shadow: none; }
+.ship .tag { background: none; color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line-control); }
+.cphases li .cp-n { color: var(--text-3); }
+.cphases li .cp-i, .ship .ship-i, .who li .ico, .kit-jobs .ico, [data-ph] .step-i { color: var(--ink); }
+.rq .av, .personas li .av { background: var(--ink); color: #fff; }
+.rq-ink .av, .band .rq-ink .av { background: #fff; color: #0a0a0a; }
+.plan .inc svg { color: var(--ink); }
+.plan-main .inc svg { color: #fff; }
+.get-life .get-who { background: var(--ink); color: #fff; }
 .getgrid a { color: var(--ink); }
-.get-who { background: #fff; }
 
-/* lesson pages: the lesson's phase colour on its number, its time, the current part and the list on the left */
-.lp[data-ph] .lp-id { padding: 7px 11px; border-radius: var(--r-pill); background: var(--ph); color: var(--ph-deep); font-weight: 600; }
-.lp[data-ph] .lp-time { background: var(--ph-wash); box-shadow: none; color: var(--text-1); }
-.lp[data-ph] .lp-beats { background: var(--ph-wash); }
-.lp[data-ph] .lp-beats a[aria-current="true"] { background: var(--ph-deep); }
-.lp[data-ph] .lp-makes { background: var(--ph-wash); box-shadow: none; }
-.lp[data-ph] .lp-card { background: var(--ph-wash); box-shadow: none; }
-.lp[data-ph] .lp-bi { background: var(--ph); color: var(--ph-deep); box-shadow: none; }
-.lp[data-ph] .ck-q span { background: var(--ph); color: var(--ph-deep); }
-.lp[data-ph] .lp-chap[aria-current="true"] { background: var(--ph-deep); }
-.lp[data-ph] .lp-chap[aria-current="true"] > span { color: rgb(255 255 255 / .9); }
-.lp-mod[data-ph] > summary .lp-mn { display: inline-grid; place-items: center; width: 24px; height: 20px; border-radius: 6px; background: var(--ph-wash); color: var(--ph-deep); font-size: 12px; line-height: 1; }
-.lp-mod[data-ph][open] > summary .lp-mn { background: var(--ph); }
-.lp-mod[data-ph] ol { border-left-color: var(--ph); }
-.lp-mod[data-ph] ol a[aria-current="page"] { background: var(--ph-wash); box-shadow: inset 2px 0 0 var(--ph-deep); }
+/* course page */
+.ct-dot { background: var(--field); box-shadow: inset 0 0 0 1px var(--line-control); }
+.ct-mods a.on { background: var(--wash); box-shadow: inset 2px 0 0 var(--ink); }
+.cs-pl span { background: var(--field); color: var(--ink); }
+.cur-body[data-view="grid"] .la .lid { color: var(--text-3); }
+.cur-body[data-view="grid"] .la .llock { background: var(--field); }
+.cp-cover .cv-page { background: var(--ink); }
+.cv-page .mark, .cv-k { color: rgb(255 255 255 / .72); }
+.cv-title { color: #fff; }
+.cv-tabs i { background: var(--field); }
 
-/* footer: a soft colour band */
-.foot-light { margin: 136px 12px 12px; border-top: 0; border-radius: 28px; background: linear-gradient(135deg, var(--ph-4-wash), var(--ph-6-wash) 55%, var(--ph-1-wash)); }
-.foot-light .foot-bar { border-top-color: rgb(10 10 10 / .08); }
-@media (max-width: 640px) { .foot-light { margin: 96px 8px 8px; border-radius: 22px; } }
+/* pricing page */
+.pp .inc svg, .pp-every svg, .cmp td svg { color: var(--ink); }
+.cmp thead th.cmp-life { background: var(--ink); color: #fff; }
+.cmp td.cmp-life { background: var(--wash); }
+
+/* jobs page: white cards, logos on white, the date as plain text */
+.jt-date { padding: 0; border-radius: 0; background: none; font-weight: 500; color: var(--ink); }
+.jt-date .ico-l { color: var(--text-3); }
+.jt-rank { color: var(--text-3); }
+.jt-mono { background: var(--field); color: var(--ink); }
+.jt-facts li { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.jt-facts .ico-l { color: var(--text-3); }
+.jcard .jc-asks li::before { background: var(--ink); }
+
+/* green only on the buttons that take payment: links to the pricing page are plain buttons */
+a.btn[href$="pricing.html"]:not(.btn-buy) { color: var(--text-1); background-color: var(--paper); background-image: none; font-weight: 500; box-shadow: 0 0 0 1px var(--line-control); }
+@media (hover: hover) { a.btn[href$="pricing.html"]:not(.btn-buy):hover { color: var(--ink); background-color: var(--paper); box-shadow: 0 0 0 1px var(--line-strong); } }
+a.btn[href$="pricing.html"]:not(.btn-buy):focus-visible { outline: 2px solid var(--ink); }
 
 /* =====================================================================
    Site scale (2026-12-09): on laptops and up the whole site is drawn at 86.25%, the size in the founder's
