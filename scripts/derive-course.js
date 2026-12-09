@@ -1,17 +1,22 @@
 #!/usr/bin/env node
 /*
-  Builds three blocks from the course itself, so they never drift from it:
+  Builds the course's pages from the course itself, so they never drift from it:
 
-    index.html   <!-- derived:home-phases -->       the six coloured course cards on the home page
-    course.html  <!-- derived:course-tree -->       the curriculum tree on the left of the course page
-    course.html  <!-- derived:course-structure -->  the "Curriculum structure" grid of module tiles
+    index.html     <!-- derived:home-phases -->    the six coloured course cards on the home page
+    course.html    <!-- derived:course-tree -->    the curriculum on the left (Phase 1 open)
+    course.html    <!-- derived:course-phases -->  the same six cards on the course page
+    course.html    <!-- derived:free-lessons -->   the free lessons, by phase
+    phase-1.html … phase-6.html                    one page per phase, written in full: its modules and lessons
+                                                   (from the curriculum in course.html's <template>), the
+                                                   curriculum on the left with that phase open, and links on
+                                                   to the phases before and after
 
   It reads the modules and lessons from assets/search.json, and each phase's title and module range
   ("Phase 1 of 6 · Modules 1–2") from course.html. The two lines of copy that live nowhere else, a short
   line per phase for the home page and what each module covers, are in COPY below.
 
   Run it after the course changes:  node scripts/derive-course.js
-  Then:                             node scripts/bump-v.js
+  Then:                             node scripts/nav-v2.js && node scripts/bump-v.js
 */
 "use strict";
 const fs = require("fs");
@@ -85,9 +90,33 @@ for (const p of phases) {
   if (!COPY.phases[p.n]) throw new Error(`no home line for phase ${p.n} in COPY`);
 }
 
-/* ---------- the three blocks ---------- */
-const homePhases = phases.map((p) => `
-        <li class="cc" data-cc="${p.n}"><a href="course.html#phase-${p.n}">
+/* ---------- the course, split by phase ---------- */
+const src = course.match(/<!-- gen:n-curriculum -->([\s\S]*?)<!-- \/gen:n-curriculum -->/);
+if (!src) throw new Error("course.html: no gen:n-curriculum region");
+const starts = [...src[1].matchAll(/<section class="phase" id="phase-(\d+)"/g)];
+if (starts.length !== 6) throw new Error(`expected 6 phase sections in the curriculum, found ${starts.length}`);
+let nMods = 0, nRows = 0;
+for (const [k, m] of starts.entries()) {
+  const p = phases.find((x) => x.n === +m[1]);
+  const slice = src[1].slice(m.index, k + 1 < starts.length ? starts[k + 1].index : undefined).trim();
+  const head = slice.match(/<header class="phase-head">([\s\S]*?)<\/header>/);
+  if (!head) throw new Error(`phase ${p.n}: no phase-head`);
+  p.sum = (head[1].match(/<p class="phase-sum">([\s\S]*?)<\/p>/) || [])[1] || "";
+  p.mile = (head[1].match(/<p class="phase-mile">([\s\S]*?)<\/p>/) || [])[1] || "";
+  p.body = slice.replace(head[0], "")
+    .replace(/aria-labelledby="phase-\d+-h"/, `aria-labelledby="ph-${p.n}-h"`)
+    .replace(/<h3 class="mt"([^>]*)>([\s\S]*?)<\/h3>/g, '<h2 class="mt"$1>$2</h2>');
+  nMods += (p.body.match(/<section class="mod"/g) || []).length;
+  nRows += (p.body.match(/<li class="lrow"/g) || []).length;
+}
+if (nMods !== 18 || nRows !== search.lessons.length) throw new Error(`phase pages would hold ${nMods} modules and ${nRows} lessons, expected 18 and ${search.lessons.length}`);
+const page = (n) => `phase-${n}.html`;
+const text = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+/* ---------- the blocks ---------- */
+// the six colour cards, on the home page and the course page
+const cards = phases.map((p) => `
+        <li class="cc" data-cc="${p.n}"><a href="${page(p.n)}">
           <span class="cc-top">${icon(`ph-${p.n}`)}<span class="cc-go">${ARROW}</span></span>
           <span class="cc-k">Phase ${pad(p.n)}</span>
           <h3>${esc(p.title)}</h3>
@@ -96,19 +125,26 @@ const homePhases = phases.map((p) => `
           <span class="cc-f">${p.lessons} lessons · ${p.free} free</span>
         </a></li>`).join("") + "\n        ";
 
-const courseTree = phases.map((p) => `
-            <li data-ph="${p.n}"><details open>
-              <summary><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase ${p.n}</small><b>${esc(p.title)}</b></span>${CHEV}</summary>
-              <ol class="ct-mods">${p.mods.map((m) => `<li data-mod="${m.n}"><a href="#module-${m.n}"><span class="ct-n">${pad(m.n)}</span><span>${esc(m.t)}</span><span class="ct-c">${m.lessons}<span class="sr-only"> lessons</span></span></a></li>`).join("")}</ol>
-            </details></li>`).join("") + "\n          ";
+// the curriculum on the left: one link per phase, and the open phase's modules under it
+const tree = (open, here) => phases.map((p) => {
+  const mods = p.n !== open ? "" : `
+              <ol class="ct-mods">${p.mods.map((m) => `<li data-mod="${m.n}"><a href="${here === p.n ? "" : page(p.n)}#module-${m.n}"><span class="ct-n">${pad(m.n)}</span><span>${esc(m.t)}</span><span class="ct-c">${m.lessons}<span class="sr-only"> lessons</span></span></a></li>`).join("")}</ol>`;
+  return `
+            <li data-ph="${p.n}" data-cc="${p.n}"${p.n === open ? ' class="is-open"' : ""}>
+              <a class="ct-ph" href="${page(p.n)}"${here === p.n ? ' aria-current="page"' : ""}><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase ${p.n}</small><b>${esc(p.title)}</b></span></a>${mods}
+            </li>`;
+}).join("") + "\n          ";
 
-const courseStructure = phases.map((p) => `
-            <div class="cs-ph" data-ph="${p.n}">
-              <h3 class="cs-pl"><span>Phase ${p.n}</span>${esc(p.title)}</h3>
-              <ol class="cs-tiles">${p.mods.map((m) => `
-                <li><a class="cs-tile" href="#module-${m.n}" data-mod="${m.n}"><span class="cs-i">${icon(`mo-${m.n}`)}</span><span class="cs-t"><b>${pad(m.n)}</b>${esc(m.t)}</span><span class="cs-m">${esc(m.s.split(" · ").slice(0, 2).join(" · "))}</span>${ARROW}</a></li>`).join("")}
-              </ol>
-            </div>`).join("") + "\n            ";
+// the free lessons, by phase
+const freeList = phases.map((p) => {
+  const ls = search.lessons.filter((l) => l.f && p.mods.some((m) => m.t === l.m));
+  if (!ls.length) return "";
+  return `
+              <div class="fl-g" data-cc="${p.n}">
+                <h3 class="fl-h"><span class="fl-dot" aria-hidden="true"></span><a href="${page(p.n)}">Phase ${p.n} · ${esc(p.title)}</a><span>${ls.length} free</span></h3>
+                <ol class="fl-l">${ls.map((l) => `<li><a href="${esc(l.u)}"><span class="fl-n">${esc(l.id)}</span><span class="fl-t">${esc(l.t)}</span><span class="fl-d">${esc(l.d)}</span></a></li>`).join("")}</ol>
+              </div>`;
+}).join("") + "\n            ";
 
 /* ---------- write them between their markers ---------- */
 function put(html, name, body, file) {
@@ -119,13 +155,73 @@ function put(html, name, body, file) {
   return html.slice(0, i) + body + html.slice(j);
 }
 let index = read("index.html");
-index = put(index, "home-phases", homePhases, "index.html");
+index = put(index, "home-phases", cards, "index.html");
 write("index.html", index);
 
 let cpage = course;
-cpage = put(cpage, "course-tree", courseTree, "course.html");
-cpage = put(cpage, "course-structure", courseStructure, "course.html");
+cpage = put(cpage, "course-tree", tree(1, "course"), "course.html");
+cpage = put(cpage, "course-phases", cards, "course.html");
+cpage = put(cpage, "free-lessons", freeList, "course.html");
 write("course.html", cpage);
 
+/* ---------- the six phase pages, written in full ---------- */
+const noGen = (h) => h.replace(/[ \t]*<!-- gen:([a-z0-9-]+) -->[\s\S]*?<!-- \/gen:\1 -->\n?/g, "");
+const headSrc = cpage.slice(0, cpage.indexOf("</head>"));
+const topSrc = cpage.slice(cpage.indexOf("</head>"), cpage.indexOf("<main"));
+const endSrc = noGen(cpage.slice(cpage.indexOf("</main>")));
+const SITE = "https://productdzn.com/";
+for (const p of phases) {
+  const prev = phases.find((x) => x.n === p.n - 1), next = phases.find((x) => x.n === p.n + 1);
+  const title = `Phase ${p.n}: ${p.title} · AI Product Design | productdzn`;
+  const desc = `${text(p.sum)} ${p.mods.length} modules, ${p.lessons} lessons, ${p.free} free.`;
+  const crumbs = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+    { "@type": "ListItem", position: 2, name: "The course", item: `${SITE}course.html` },
+    { "@type": "ListItem", position: 3, name: `Phase ${p.n}: ${p.title}`, item: `${SITE}${page(p.n)}` }] });
+  const head = noGen(headSrc)
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(desc)}`)
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${SITE}${page(p.n)}`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`)
+    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(desc)}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}${page(p.n)}`)
+    .replace(/\s*$/, `\n  <script type="application/ld+json">${crumbs}</script>\n`);
+  const pills = phases.map((x) => `<a href="${page(x.n)}" data-cc="${x.n}"${x.n === p.n ? ' aria-current="page"' : ""}>${x.n}</a>`).join("");
+  const pn = `
+          <nav class="ph-pn" aria-label="Phases before and after">
+            ${prev ? `<a class="ph-prev" href="${page(prev.n)}" data-cc="${prev.n}"><small>← Phase ${prev.n}</small><b>${esc(prev.title)}</b></a>` : `<a class="ph-prev" href="course.html"><small>← The course</small><b>All six phases</b></a>`}
+            ${next ? `<a class="ph-next" href="${page(next.n)}" data-cc="${next.n}"><small>Phase ${next.n} →</small><b>${esc(next.title)}</b></a>` : `<a class="ph-next" href="jobs.html"><small>Next →</small><b>Today’s product design jobs</b></a>`}
+          </nav>`;
+  const main = `<main id="main">
+    <section class="sec wrap-wide cur-sec ph-page" aria-labelledby="ph-${p.n}-h">
+      <div class="cur">
+        <aside class="cur-side" aria-label="Curriculum">
+          <h2 class="side-h">Curriculum</h2>
+          <ol class="ctree"><!-- derived:course-tree -->${tree(p.n, p.n)}<!-- /derived:course-tree --></ol>
+        </aside>
+        <div class="cur-main">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="course.html">The course</a><span aria-hidden="true">/</span><span aria-current="page">Phase ${p.n}</span></nav>
+          <header class="ph-hero" data-cc="${p.n}">
+            <div class="ph-top"><span class="ph-k">Phase ${pad(p.n)} · ${p.mods.length} modules · ${p.lessons} lessons · ${p.free} free</span>${icon(`ph-${p.n}`)}</div>
+            <h1 id="ph-${p.n}-h">${esc(p.title)}</h1>
+            <p class="ph-sum">${p.sum}</p>
+            ${p.mile ? `<p class="ph-mile">${p.mile}</p>` : ""}
+          </header>
+          <nav class="ph-pills" aria-label="Phases">${pills}</nav>
+          <div class="fbar ph-bar">
+            <span class="count" aria-live="polite"><b data-cur-count>${p.lessons}</b> lessons</span>
+            <label class="switch"><input type="checkbox" role="switch" data-cur-free /><span class="sw-track" aria-hidden="true"></span><span>Free only</span></label>
+          </div>
+          <p class="empty" data-cur-empty hidden>No lesson in this phase matches that.</p>
+          <div class="cur-body" data-view="list">
+          ${p.body}
+          </div>${pn}
+        </div>
+      </div>
+    </section>
+  </main>`;
+  write(page(p.n), `${head}${topSrc}${main}\n\n  ${endSrc.replace(/^<\/main>\s*/, "")}`);
+}
+
 const lessons = modules.reduce((a, m) => a + m.lessons, 0), free = modules.reduce((a, m) => a + m.free, 0);
-console.error(`derived: ${phases.length} phases, ${modules.length} modules, ${lessons} lessons, ${free} free`);
+console.error(`derived: ${phases.length} phases, ${modules.length} modules, ${lessons} lessons, ${free} free; wrote ${phases.map((p) => page(p.n)).join(", ")}`);

@@ -7,13 +7,14 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step. One sma
 | Page | What it holds |
 |---|---|
 | `index.html` | Home: the six phases as cards with their modules, what you ship, who it is for, reviews, the plans in brief, questions |
-| `course.html` | The course: a tree of the curriculum on the left, the curriculum structure (every module as a tile), then the full curriculum, 18 modules and 103 lessons as cards or rows, each opening to its own page; the 28 free lessons play and open in full. Questions about the course |
+| `course.html` | The course: the curriculum on the left (Phase 1 open), the six phases as colour cards, the 28 free lessons by phase, and questions about the course. The full curriculum the generator writes sits in a `<template>` here, never shown |
+| `phase-1.html` … `phase-6.html` | A page per phase: its colour header, its modules (what you can do after each, what you build) and their lessons, each opening to its own page; the curriculum on the left with that phase open. Written by `scripts/derive-course.js` |
 | `pricing.html` | The three plans, a comparison, what you get, reviews, and questions about paying and refunds |
 | `jobs.html` | Today’s top 10 product design jobs (from `/api/jobs`, or the saved `assets/jobs-today.json`), how to apply, the hand-picked AI product design posts and the lessons for each skill |
 | `lessons/` | A page for every lesson |
 | `toolkit.html` | Claude skills and prompts by part of the job; the free ones download from `toolkit/` |
 | `ui-library.html` | Animated components and UI pieces for a portfolio site; the pieces run live from `assets/ui-pieces/` |
-| `curriculum.html` | Forwards to `course.html#curriculum` |
+| `curriculum.html` | Forwards to `course.html#curriculum`. Old links to `course.html#module-N`, `#phase-N` and `#lesson-X-Y` forward to the phase's page |
 
 ## Run it locally
 
@@ -40,7 +41,7 @@ The pages are generated from the course content, so course numbers, lessons and 
 Plain Node, no packages. After the pages are rebuilt, run them in this order:
 
 ```sh
-node scripts/derive-course.js                 # the home phase cards, the course tree and the structure grid, from the course
+node scripts/derive-course.js                 # the home and course cards, the course tree, the free list and the six phase pages, from the course
 node scripts/nav-v2.js                        # the nav on every page, links to Jobs and Pricing, phase colours on lesson pages
 node scripts/jobs.js > assets/jobs-today.json # a fresh saved list of today's jobs
 node scripts/bump-v.js                        # the ?v= on site.css, site.js and icons.svg in every page

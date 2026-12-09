@@ -15,7 +15,13 @@
 
 ## Pages
 - [Home](https://productdzn.com/): what the course teaches, phase by phase, what you ship, who it is for, reviews, the plans in brief and questions
-- [Course](https://productdzn.com/course.html): the full curriculum (every phase, module and lesson, with its written part; free lessons play and open in full) and questions about the course
+- [Course](https://productdzn.com/course.html): the six phases, the free lessons, and questions about the course
+- [Phase 1: Design foundations](https://productdzn.com/phase-1.html): its modules, what each one builds, and its lessons
+- [Phase 2: AI foundations](https://productdzn.com/phase-2.html): its modules, what each one builds, and its lessons
+- [Phase 3: Discover and define](https://productdzn.com/phase-3.html): its modules, what each one builds, and its lessons
+- [Phase 4: Design AI experiences](https://productdzn.com/phase-4.html): its modules, what each one builds, and its lessons
+- [Phase 5: Build and test](https://productdzn.com/phase-5.html): its modules, what each one builds, and its lessons
+- [Phase 6: Prove it and get hired](https://productdzn.com/phase-6.html): its modules, what each one builds, and its lessons
 - [Pricing](https://productdzn.com/pricing.html): the three plans, what each includes, reviews, and questions about paying and refunds
 - [Jobs](https://productdzn.com/jobs.html): today’s top 10 product design jobs at AI-product companies, read from their own job boards with salary and a link to apply; how to apply; real AI product design job posts and the lessons for each skill
 - [AI toolkit](https://productdzn.com/toolkit.html): Claude skills and prompts for product design work, some free to download

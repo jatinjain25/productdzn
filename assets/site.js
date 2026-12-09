@@ -11,10 +11,24 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  // Jobs, pricing, what you get and the reviews moved off the course page (2026-12-09). Old links still land.
+  // Jobs, pricing, what you get and the reviews moved off the course page (2026-12-09), and so did the
+  // curriculum: each phase has its own page. Old links still land, on the right page.
   if (/(^|\/)course(\.html)?$/.test(location.pathname)) {
     const MOVED = { "#jobs": "jobs.html", "#price": "pricing.html", "#included": "pricing.html#included", "#reviews": "pricing.html#reviews" };
-    const moved = () => { const to = MOVED[location.hash]; if (to) location.replace(to); return !!to; };
+    // the page a module lives on: its phase, read from the curriculum in the page's <template>
+    const pageOf = (mod) => {
+      const sec = document.getElementById("curriculum-src")?.content.getElementById(`module-${mod}`)?.closest("section.phase");
+      return sec ? `phase-${sec.id.slice(6)}.html` : null;
+    };
+    const target = (h) => {
+      if (MOVED[h]) return MOVED[h];
+      let m;
+      if ((m = h.match(/^#phase-(\d)$/))) return `phase-${m[1]}.html`;
+      if ((m = h.match(/^#module-(\d+)$/))) { const p = pageOf(m[1]); return p && `${p}${h}`; }
+      if ((m = h.match(/^#lesson-(\d+)-\d+$/))) { const p = pageOf(m[1]); return p && `${p}${h}`; }
+      return null;
+    };
+    const moved = () => { const to = target(location.hash); if (to) location.replace(to); return !!to; };
     addEventListener("hashchange", moved);
     if (moved()) return;
   }
@@ -355,7 +369,7 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
   const cq = $("[data-cur-q]");
   const cfree = $("[data-cur-free]");
   let applyCur = null;
-  if (cq && cfree) {
+  if (cfree) {
     const rows = $$(".lrow");
     const mods = $$(".mod[id^='module-']");
     const phases = $$("section.phase");
@@ -364,7 +378,7 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
     const opened = new Map(mods.map((m) => [m, m.open]));
     let was = false;
     applyCur = () => {
-      const words = norm(cq.value).split(/\s+/).filter(Boolean);
+      const words = norm(cq?.value).split(/\s+/).filter(Boolean);
       const fo = cfree.checked;
       const on = !!(words.length || fo);
       let n = 0;
@@ -398,7 +412,7 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
       empty.hidden = n > 0;
       was = on;
     };
-    cq.addEventListener("input", applyCur);
+    cq?.addEventListener("input", applyCur);
     cfree.addEventListener("change", applyCur);
     const freeFromHash = () => {
       if (location.hash !== "#free") return;
@@ -413,7 +427,7 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
   const tree = $(".ctree");
   if (tree && "IntersectionObserver" in window) {
     const side = tree.closest(".cur-side");
-    const byId = new Map($$(".ct-mods a", tree).map((a) => [a.getAttribute("href").slice(1), a]));
+    const byId = new Map($$('.ct-mods a[href^="#"]', tree).map((a) => [a.getAttribute("href").slice(1), a]));
     let on = null;
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase 4: Design AI experiences · AI Product Design | productdzn</title>
+  <meta name="description" content="Design the AI experience: input, waiting, output, agents, trust and errors. 3 modules, 17 lessons, 3 free." />
+  <link rel="canonical" href="https://productdzn.com/phase-4.html" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="productdzn" />
+  <meta property="og:title" content="Phase 4: Design AI experiences · AI Product Design | productdzn" />
+  <meta property="og:description" content="Design the AI experience: input, waiting, output, agents, trust and errors. 3 modules, 17 lessons, 3 free." />
+  <meta property="og:url" content="https://productdzn.com/phase-4.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=c44aac8d" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://productdzn.com/"},{"@type":"ListItem","position":2,"name":"The course","item":"https://productdzn.com/course.html"},{"@type":"ListItem","position":3,"name":"Phase 4: Design AI experiences","item":"https://productdzn.com/phase-4.html"}]}</script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".28" height="1" rx=".025"/><rect x="0.36" y="0" width=".28" height="1" rx=".025"/><rect x="0.72" y="0" width=".28" height="1" rx=".025"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A.5 .5 0 0 1 0 1 Z M1 0 A.5 .5 0 0 0 1 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M0 1 V.6 H.3333 V.3 H.6667 V0 H1 V1 Z"/></g></symbol><symbol id="i-build" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".28" height="1" rx=".025"/><rect x="0.36" y="0" width=".28" height="1" rx=".025"/><rect x="0.72" y="0" width=".28" height="1" rx=".025"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A.5 .5 0 0 1 0 1 Z M1 0 A.5 .5 0 0 0 1 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.34 0 H1 V.66 H.76 V.24 H.34 Z M0.035 0.795 L0.755 0.075 L0.925 0.245 L0.205 0.965 Z"/></g></symbol><symbol id="i-prototype" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><rect width="1" height="1" rx=".26"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width="1" height=".28" rx=".14"/><rect x="0" y="0.36" width="1" height=".28" rx=".14"/><rect x="0" y="0.72" width="1" height=".28" rx=".14"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M.5 0 A.5 .5 0 0 0 1 .5 A.5 .5 0 0 0 .5 1 A.5 .5 0 0 0 0 .5 A.5 .5 0 0 0 .5 0 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M0 0 H1 A1 1 0 0 1 0 1 Z"/></g></symbol><symbol id="i-design" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><rect x=".415" y="0" width=".17" height="1" transform="rotate(0 .5 .5)"/><rect x=".415" y="0" width=".17" height="1" transform="rotate(45 .5 .5)"/><rect x=".415" y="0" width=".17" height="1" transform="rotate(90 .5 .5)"/><rect x=".415" y="0" width=".17" height="1" transform="rotate(135 .5 .5)"/></g><g transform="translate(52.5 0) scale(47.5)"><path d="M1 0 V1 H0 A1 1 0 0 1 1 0 Z"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A.5 .5 0 0 1 0 1 Z M1 0 A.5 .5 0 0 0 1 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g></symbol><symbol id="i-iterate" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><path d="M.04 .04 L.96 .5 L.04 .96 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><path d="M0 1 V.76 A.24 .24 0 0 1 .24 1 Z"/><path d="M0 .5 A.5 .5 0 0 1 .5 1 M0 .15 A.85 .85 0 0 1 .85 1" fill="none" stroke="currentColor" stroke-width=".17"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 1 V.6 H.3333 V.3 H.6667 V0 H1 V1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx=".5" cy=".5" r=".5"/></g></symbol><symbol id="i-research" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx=".4" cy=".4" r=".3" fill="none" stroke="currentColor" stroke-width=".11"/><path d="M.61 .61 L.96 .96" stroke="currentColor" stroke-width=".14"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".28" height="1" rx=".025"/><rect x="0.36" y="0" width=".28" height="1" rx=".025"/><rect x="0.72" y="0" width=".28" height="1" rx=".025"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M.02 .14 Q.26 .03 .47 .17 V.95 Q.26 .84 .02 .92 Z"/><path d="M.98 .14 Q.74 .03 .53 .17 V.95 Q.74 .84 .98 .92 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx="0.28" cy="0.28" r=".27"/><circle cx="0.28" cy="0.72" r=".27"/><circle cx="0.72" cy="0.28" r=".27"/><circle cx="0.72" cy="0.72" r=".27"/><circle cx=".5" cy=".5" r=".22"/></g></symbol><symbol id="i-solve" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><g transform="matrix(1 0 0 -1 0 1)"><path d="M.34 0 H1 V.66 H.76 V.24 H.34 Z M0.035 0.795 L0.755 0.075 L0.925 0.245 L0.205 0.965 Z"/></g></g><g transform="translate(52.5 0) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 H1 V.25 A.5 .5 0 0 1 0 .25 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.33 0 H.67 V.33 H1 V.67 H.67 V1 H.33 V.67 H0 V.33 H.33 Z"/></g></symbol><symbol id="i-user" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx=".5" cy=".24" r=".24"/><path d="M0 1 A.5 .5 0 0 1 1 1 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><path d="M0.08 1 V.5 A0.42 0.42 0 0 1 0.92 .5 V1" fill="none" stroke="currentColor" stroke-width="0.16"/><path d="M0.26 1 V.5 A0.24 0.24 0 0 1 0.74 .5 V1" fill="none" stroke="currentColor" stroke-width="0.12"/><path d="M0.41 1 V.5 A0.09 0.09 0 0 1 0.59 .5 V1" fill="none" stroke="currentColor" stroke-width="0.08"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 0 0 Z M1 0 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 1 0 Z M1 1 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 1 1 Z M0 1 A0.4125 0.4125 0 0 1 .5 .5 A0.4125 0.4125 0 0 1 0 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><rect width="1" height="1" rx=".26"/></g></symbol><symbol id="i-product" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><path d="M0.5 0.054 L0.887 0.27 L0.5 0.486 L0.113 0.27 Z M0.0915 0.305 L0.4785 0.521 L0.4785 0.935 L0.0915 0.719 Z M0.5215 0.521 L0.9085 0.305 L0.9085 0.719 L0.5215 0.935 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width=".46" height=".46" rx=".04"/><rect x="0" y="0.54" width=".46" height=".46" rx=".04"/><rect x="0.54" y="0" width=".46" height=".46" rx=".04"/><rect x="0.54" y="0.54" width=".46" height=".46" rx=".04"/></g><g transform="translate(0 52.5) scale(47.5)"><path d="M0 0 H1 A.5 .5 0 0 1 0 0 Z M0 1 H1 A.5 .5 0 0 0 0 1 Z"/></g><g transform="translate(52.5 52.5) scale(47.5)"><circle cx=".5" cy=".5" r=".5"/></g></symbol><symbol id="i-create" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><circle cx="0.8" cy="0.5" r=".2"/><circle cx="0.7121" cy="0.7121" r=".2"/><circle cx="0.5" cy="0.8" r=".2"/><circle cx="0.2879" cy="0.7121" r=".2"/><circle cx="0.2" cy="0.5" r=".2"/><circle cx="0.2879" cy="0.2879" r=".2"/><circle cx="0.5" cy="0.2" r=".2"/><circle cx="0.7121" cy="0.2879" r=".2"/><circle cx=".5" cy=".5" r=".32"/></g><g transform="translate(52.5 0) scale(47.5)"><rect x="0" y="0" width="1" height=".28" rx=".14"/><rect x="0" y="0.36" width="1" height=".28" rx=".14"/><rect x="0" y="0.72" width="1" height=".28" rx=".14"/></g><g transform="translate(0 52.5) scale(47.5)"><g transform="matrix(-1 0 0 1 1 0)"><path d="M0 1 V.76 A.24 .24 0 0 1 .24 1 Z"/><path d="M0 .5 A.5 .5 0 0 1 .5 1 M0 .15 A.85 .85 0 0 1 .85 1" fill="none" stroke="currentColor" stroke-width=".17"/></g></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.5 0 A.5 .5 0 0 0 1 .5 A.5 .5 0 0 0 .5 1 A.5 .5 0 0 0 0 .5 A.5 .5 0 0 0 .5 0 Z"/></g></symbol><symbol id="i-ship" viewBox="0 0 100 100" fill="currentColor"><g transform="translate(0 0) scale(47.5)"><path d="M0 .12 L.5 .5 L0 .88 Z M.5 .12 L1 .5 L.5 .88 Z"/></g><g transform="translate(52.5 0) scale(47.5)"><circle cx=".5" cy=".5" r=".5"/></g><g transform="translate(0 52.5) scale(47.5)"><circle cx="0.25" cy="0.25" r=".25"/><circle cx="0.25" cy="0.75" r=".25"/><circle cx="0.75" cy="0.25" r=".25"/><circle cx="0.75" cy="0.75" r=".25"/></g><g transform="translate(52.5 52.5) scale(47.5)"><path d="M.34 0 H1 V.66 H.76 V.24 H.34 Z M0.035 0.795 L0.755 0.075 L0.925 0.245 L0.205 0.965 Z"/></g></symbol></svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="productdzn.com home"><svg class="mark" aria-hidden="true" focusable="false"><use href="#logo"/></svg><span class="wm">product<b>dzn</b><i>.com</i></span></a>
+      <nav class="nav-links" aria-label="Primary"><a href="course.html" aria-current="page">Course</a><a href="jobs.html">Jobs</a><a href="toolkit.html">Toolkit</a><a href="ui-library.html">UI library</a><a href="pricing.html">Pricing</a></nav>
+      <div class="nav-end">
+        <button type="button" class="search-trigger" data-cmdk-open aria-label="Search lessons, modules and tools">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="st-l">Search lessons</span><span class="st-k"><kbd class="kbd" data-mod>⌘</kbd><kbd class="kbd">K</kbd></span>
+        </button>
+        <a class="btn btn-glass btn-sm" href="#signin" data-cta="nav-signin">Sign in</a>
+        <button type="button" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <nav class="wrap" aria-label="Menu"><a href="course.html" aria-current="page">Course</a><a href="jobs.html">Jobs</a><a href="toolkit.html">Toolkit</a><a href="ui-library.html">UI library</a><a href="pricing.html">Pricing</a><a href="course.html#free">Free lessons</a><a href="#signin">Sign in</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="sec wrap-wide cur-sec ph-page" aria-labelledby="ph-4-h">
+      <div class="cur">
+        <aside class="cur-side" aria-label="Curriculum">
+          <h2 class="side-h">Curriculum</h2>
+          <ol class="ctree"><!-- derived:course-tree -->
+            <li data-ph="1" data-cc="1">
+              <a class="ct-ph" href="phase-1.html"><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase 1</small><b>Design foundations</b></span></a>
+            </li>
+            <li data-ph="2" data-cc="2">
+              <a class="ct-ph" href="phase-2.html"><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase 2</small><b>AI foundations</b></span></a>
+            </li>
+            <li data-ph="3" data-cc="3">
+              <a class="ct-ph" href="phase-3.html"><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase 3</small><b>Discover and define</b></span></a>
+            </li>
+            <li data-ph="4" data-cc="4" class="is-open">
+              <a class="ct-ph" href="phase-4.html" aria-current="page"><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase 4</small><b>Design AI experiences</b></span></a>
+              <ol class="ct-mods"><li data-mod="10"><a href="#module-10"><span class="ct-n">10</span><span>AI interaction design</span><span class="ct-c">6<span class="sr-only"> lessons</span></span></a></li><li data-mod="11"><a href="#module-11"><span class="ct-n">11</span><span>Designing for AI agents</span><span class="ct-c">5<span class="sr-only"> lessons</span></span></a></li><li data-mod="12"><a href="#module-12"><span class="ct-n">12</span><span>Trust, errors and responsible AI</span><span class="ct-c">6<span class="sr-only"> lessons</span></span></a></li></ol>
+            </li>
+            <li data-ph="5" data-cc="5">
+              <a class="ct-ph" href="phase-5.html"><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase 5</small><b>Build and test</b></span></a>
+            </li>
+            <li data-ph="6" data-cc="6">
+              <a class="ct-ph" href="phase-6.html"><span class="ct-dot" aria-hidden="true"></span><span class="ct-t"><small>Phase 6</small><b>Prove it and get hired</b></span></a>
+            </li>
+          <!-- /derived:course-tree --></ol>
+        </aside>
+        <div class="cur-main">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="course.html">The course</a><span aria-hidden="true">/</span><span aria-current="page">Phase 4</span></nav>
+          <header class="ph-hero" data-cc="4">
+            <div class="ph-top"><span class="ph-k">Phase 04 · 3 modules · 17 lessons · 3 free</span><svg class="ico-l" aria-hidden="true" focusable="false"><use href="assets/icons.svg?v=999390e3#ph-4"/></svg></div>
+            <h1 id="ph-4-h">Design AI experiences</h1>
+            <p class="ph-sum">Design the AI experience: input, waiting, output, agents, trust and errors.</p>
+            <p class="ph-mile"><b>By the end of this phase you have</b> input, waiting and output screens in Figma; a complete AI workflow in Figma; every trust and failure state designed. Portfolio piece: an AI workflow designed in Figma.</p>
+          </header>
+          <nav class="ph-pills" aria-label="Phases"><a href="phase-1.html" data-cc="1">1</a><a href="phase-2.html" data-cc="2">2</a><a href="phase-3.html" data-cc="3">3</a><a href="phase-4.html" data-cc="4" aria-current="page">4</a><a href="phase-5.html" data-cc="5">5</a><a href="phase-6.html" data-cc="6">6</a></nav>
+          <div class="fbar ph-bar">
+            <span class="count" aria-live="polite"><b data-cur-count>17</b> lessons</span>
+            <label class="switch"><input type="checkbox" role="switch" data-cur-free /><span class="sw-track" aria-hidden="true"></span><span>Free only</span></label>
+          </div>
+          <p class="empty" data-cur-empty hidden>No lesson in this phase matches that.</p>
+          <div class="cur-body" data-view="list">
+          <section class="phase" id="phase-4" data-ph="4" aria-labelledby="ph-4-h">
+          
+          <div class="mods">
+            <section class="mod" id="module-10" aria-labelledby="module-10-h">
+              <header class="mod-head">
+                <span class="mod-i" aria-hidden="true"><svg class="ico-l" aria-hidden="true" focusable="false"><use href="assets/icons.svg?v=999390e3#mo-10"/></svg></span>
+                <span class="mnum">Module 10</span>
+                <h2 class="mt" id="module-10-h">AI interaction design</h2>
+                <span class="mmeta">6 lessons · 35 min · 1 free</span>
+              </header>
+              <div class="mbody">
+                <dl class="dlist">
+                  <div><dt>After this module you can</dt><dd>Design AI input, loading and waiting, output and variants, conversation, onboarding and voice.</dd></div>
+                  <div><dt>You build</dt><dd>The input, waiting and output screens in Figma.</dd></div>
+                  <div><dt>Tools</dt><dd>Figma</dd></div>
+                </dl>
+                <ol class="lessons">
+                  <li class="lrow" id="lesson-10-1" data-free data-q="10.1 designing ai input prompt boxes, chips, uploads, structured forms three input designs, one picked with a reason you'll choose the right input for an ai feature (a blank box, chips, an upload or a short form) and know which facts it must ask for. list what the model needs before you draw each chip sends at once or fills the box draw every state of an upload">
+                    <a class="la" href="lessons/10-1-designing-the-input.html">
+                      <span class="lplay" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">10.1</span> Designing AI input <span class="badge free">Free</span></span>
+                        <span class="lc">Prompt boxes, chips, uploads, structured forms</span>
+                      </span>
+                      <span class="ldur">7:36</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-10-2" data-q="10.2 loading and waiting streaming, progress, how long is too long, cancel loading and streaming states you'll pick the right waiting screen for an ai feature by how long it takes: nothing for an instant, words as they're written, steps for minutes, and stop throughout. stream the words, and keep stop beside them when nothing can stream yet, show the steps stop has to act at once and keep what's there">
+                    <a class="la" href="lessons/10-2-designing-for-waiting.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">10.2</span> Loading and waiting</span>
+                        <span class="lc">Streaming, progress, how long is too long, cancel</span>
+                      </span>
+                      <span class="ldur">5:37</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-10-3" data-q="10.3 output, previews and variants showing results, offering variants, refining preview and refinement screens you'll design what happens after the first result: a preview that waits for a yes, a few versions when taste decides, and a way to fix one part without starting over. keep the result in a box until they accept it offer versions when taste decides refine one part and keep the rest">
+                    <a class="la" href="lessons/10-3-output-previews-variants.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">10.3</span> Output, previews and variants</span>
+                        <span class="lc">Showing results, offering variants, refining</span>
+                      </span>
+                      <span class="ldur">5:30</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-10-4" data-q="10.4 conversation design turns, tone, clarifying questions, handoffs a conversation script and flow you'll script an ai assistant's turns: when to ask a question and when to act, what tone to take, and how to hand a person over before the chat hits a dead end. ask for a fact only when it changes the result plan who takes over before you launch one line of sympathy, then the fix">
+                    <a class="la" href="lessons/10-4-conversation-design.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">10.4</span> Conversation design</span>
+                        <span class="lc">Turns, tone, clarifying questions, handoffs</span>
+                      </span>
+                      <span class="ldur">5:42</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-10-5" data-q="10.5 ai onboarding setting expectations, a first success, empty states an onboarding flow you'll design a first session for an ai product: one honest line on what it can and can't do, a fast first result, an empty state that starts something, and tips when they're needed. say what it can't do the first time make the empty screen the first step teach a feature when it's first used">
+                    <a class="la" href="lessons/10-5-onboarding-first-time-users.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">10.5</span> AI onboarding</span>
+                        <span class="lc">Setting expectations, a first success, empty states</span>
+                      </span>
+                      <span class="ldur">5:12</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-10-6" data-q="10.6 voice interfaces designing without a screen to tap: voice turns, feedback, gestures a voice interaction script you'll script a voice interaction with no screen to lean on: when to confirm, how to let people cut in, how to show it's listening, and when gestures help. confirm by what a mistake would cost give every state a signal keep gestures few, for when hands are busy">
+                    <a class="la" href="lessons/10-6-voice-and-gesture.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">10.6</span> Voice interfaces</span>
+                        <span class="lc">Designing without a screen to tap: voice turns, feedback, gestures</span>
+                      </span>
+                      <span class="ldur">5:28</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                </ol>
+              </div>
+            </section>
+            <section class="mod" id="module-11" aria-labelledby="module-11-h">
+              <header class="mod-head">
+                <span class="mod-i" aria-hidden="true"><svg class="ico-l" aria-hidden="true" focusable="false"><use href="assets/icons.svg?v=999390e3#mo-11"/></svg></span>
+                <span class="mnum">Module 11</span>
+                <h2 class="mt" id="module-11-h">Designing for AI agents</h2>
+                <span class="mmeta">5 lessons · 28 min · 1 free</span>
+              </header>
+              <div class="mbody">
+                <dl class="dlist">
+                  <div><dt>After this module you can</dt><dd>Design agent progress, undo, stop and approve, generative UI, and one complete AI workflow.</dd></div>
+                  <div><dt>You build</dt><dd>One complete AI workflow in Figma, running from input through preview and refinement to export.</dd></div>
+                  <div><dt>Tools</dt><dd>Figma</dd></div>
+                </dl>
+                <ol class="lessons">
+                  <li class="lrow" id="lesson-11-1" data-free data-q="11.1 agent ui patterns how products show agents planning and acting annotates three agent products you'll design the plan an agent shows before work, the narration while it works, the pause before anything risky and the report at the end. show the plan before any work pause before anything hard to undo end with a report that matches the bill">
+                    <a class="la" href="lessons/11-1-agentic-ux-patterns.html">
+                      <span class="lplay" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">11.1</span> Agent UI patterns <span class="badge free">Free</span></span>
+                        <span class="lc">How products show agents planning and acting</span>
+                      </span>
+                      <span class="ldur">7:51</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-11-2" data-q="11.2 showing agent progress progress, state changes and recovery without turning the product into a log an agent activity view you'll design what an agent shows while it works: one line of status, the steps a tap away, the full log on request, and a way to stop or step back. steps show what's done, what's now and what's next each fact belongs on one layer keep the agent's work apart until the person accepts it">
+                    <a class="la" href="lessons/11-2-agents-on-screen.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">11.2</span> Showing agent progress</span>
+                        <span class="lc">Progress, state changes and recovery without turning the product into a log</span>
+                      </span>
+                      <span class="ldur">5:25</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-11-3" data-q="11.3 undo, stop and approve approve, edit, undo, stop, and how much to ask a control pattern added to the flow you'll match each agent action to the right control: an undo, a draft to edit, a yes first, or the person's own hands, with stop always in reach. one prompt can offer every control at once stop and take over have to work mid-run">
+                    <a class="la" href="lessons/11-3-user-controls.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">11.3</span> Undo, stop and approve</span>
+                        <span class="lc">Approve, edit, undo, stop, and how much to ask</span>
+                      </span>
+                      <span class="ldur">5:11</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-11-4" data-q="11.4 generative ui interfaces the ai builds on the fly, and keeping them coherent a generative ui rule sheet you'll write the rule sheet an ai follows when it builds screens on the fly: which components it may use, when to use each, and what it can never change. a generated form beats a long back-and-forth rules make every generated card look like one product choose fixed parts or free-form for each surface">
+                    <a class="la" href="lessons/11-4-generative-ui.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">11.4</span> Generative UI</span>
+                        <span class="lc">Interfaces the AI builds on the fly, and keeping them coherent</span>
+                      </span>
+                      <span class="ldur">5:02</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-11-5" data-q="11.5 designing a full ai workflow putting input, waiting, output, control and agents into one flow the full workflow in figma you'll put input, waiting, output, control and the agent into one flow, and check every part against a real product that gets it right. lovable's flow runs in the order people meet it give people a way back after the output every part has a real product to learn from">
+                    <a class="la" href="lessons/11-5-complete-ai-workflow.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">11.5</span> Designing a full AI workflow</span>
+                        <span class="lc">Putting input, waiting, output, control and agents into one flow</span>
+                      </span>
+                      <span class="ldur">4:45</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                </ol>
+              </div>
+            </section>
+            <section class="mod" id="module-12" aria-labelledby="module-12-h">
+              <header class="mod-head">
+                <span class="mod-i" aria-hidden="true"><svg class="ico-l" aria-hidden="true" focusable="false"><use href="assets/icons.svg?v=999390e3#mo-12"/></svg></span>
+                <span class="mnum">Module 12</span>
+                <h2 class="mt" id="module-12-h">Trust, errors and responsible AI</h2>
+                <span class="mmeta">6 lessons · 34 min · 1 free</span>
+              </header>
+              <div class="mbody">
+                <dl class="dlist">
+                  <div><dt>After this module you can</dt><dd>Design explanations, confidence and sources, error states and recovery, and run a responsible AI review.</dd></div>
+                  <div><dt>You build</dt><dd>Every trust and failure state designed for the Module 11 workflow.</dd></div>
+                  
+                </dl>
+                <ol class="lessons">
+                  <li class="lrow" id="lesson-12-1" data-free data-q="12.1 ai design principles control, clarity and dignity as design rules a principles card for the product turn control, clarity and dignity into rules a team can check a screen against, tested on five real decisions. write each principle as a rule about one moment match control to what a mistake costs dignity shows most in the hard moments">
+                    <a class="la" href="lessons/12-1-human-centred-ai.html">
+                      <span class="lplay" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">12.1</span> AI design principles <span class="badge free">Free</span></span>
+                        <span class="lc">Control, clarity and dignity as design rules</span>
+                      </span>
+                      <span class="ldur">8:40</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-12-2" data-q="12.2 explaining ai decisions what to show about how an answer was made an explanation design decide what to show about how an ai answer was made, so people can check it or change course. start with what the ai used, then how much agrees. lead with the inputs, and keep the thinking a tap away keep the reason back when it would help the wrong person">
+                    <a class="la" href="lessons/12-2-transparent-explainable-ai.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">12.2</span> Explaining AI decisions</span>
+                        <span class="lc">What to show about how an answer was made</span>
+                      </span>
+                      <span class="ldur">5:13</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-12-3" data-q="12.3 confidence and sources confidence signals, citations and when to hedge trust cues added to the flow make an ai answer sound only as sure as it really is, and link each claim to a source people can open and check. fix a sure answer with a source and a hedge one warning on every answer tells people nothing">
+                    <a class="la" href="lessons/12-3-trust-confidence-sources.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">12.3</span> Confidence and sources</span>
+                        <span class="lc">Confidence signals, citations and when to hedge</span>
+                      </span>
+                      <span class="ldur">4:55</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-12-4" data-q="12.4 designing for ai errors wrong output, refusals, empty and limit states every failure state drawn and written design a separate screen and message for each way an ai answer can fail, so people always know what to do next. give a limit its own screen, with a time and a way forward write refusals that still help">
+                    <a class="la" href="lessons/12-4-design-for-error.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">12.4</span> Designing for AI errors</span>
+                        <span class="lc">Wrong output, refusals, empty and limit states</span>
+                      </span>
+                      <span class="ldur">4:52</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-12-5" data-q="12.5 error recovery retries, fallbacks and human handoff a recovery map give every failure a way out: a retry when trying again can work, a fallback when a simpler path will do, and a person when only a person can fix it. retry only what retrying can fix hand over with the story, so nobody repeats it">
+                    <a class="la" href="lessons/12-5-recovery.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">12.5</span> Error recovery</span>
+                        <span class="lc">Retries, fallbacks and human handoff</span>
+                      </span>
+                      <span class="ldur">4:42</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                  <li class="lrow" id="lesson-12-6" data-q="12.6 responsible ai review bias, safety, privacy and accountability in practice a short risk review of the product run a short risk review on a real product: four questions about bias, safety, privacy and accountability, each scored, with a fix and an owner. write each finding with a score, a fix and an owner decide who answers before launch">
+                    <a class="la" href="lessons/12-6-responsible-ai.html">
+                      <span class="llock" title="Included with every plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                      <span class="lbody">
+                        <span class="lt"><span class="lid">12.6</span> Responsible AI review</span>
+                        <span class="lc">Bias, safety, privacy and accountability in practice</span>
+                      </span>
+                      <span class="ldur">5:09</span>
+                      <span class="lgo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                </ol>
+              </div>
+            </section>
+          </div>
+        </section>
+          </div>
+          <nav class="ph-pn" aria-label="Phases before and after">
+            <a class="ph-prev" href="phase-3.html" data-cc="3"><small>← Phase 3</small><b>Discover and define</b></a>
+            <a class="ph-next" href="phase-5.html" data-cc="5"><small>Phase 5 →</small><b>Build and test</b></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot foot-light">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="brand" href="index.html" aria-label="productdzn.com home"><svg class="mark" aria-hidden="true" focusable="false"><use href="#logo"/></svg><span class="wm">product<b>dzn</b><i>.com</i></span></a>
+          <p>A course in AI product design, for product, UI and UX designers.</p>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><h2>Course</h2><ul><li><a href="course.html">The course</a></li><li><a href="course.html#free">Free lessons</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+          <div><h2>Library</h2><ul><li><a href="toolkit.html">AI toolkit</a></li><li><a href="ui-library.html">UI library</a></li><li><a href="index.html#reviews">Reviews</a></li></ul></div>
+          <div><h2>Help</h2><ul><li><a href="index.html#faq">Questions</a></li><li><a href="pricing.html#faq-can-i-get-a-refund">Refund policy</a></li><li><a href="#signin">Sign in</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="foot-bar">
+        <span>© productdzn.com 2026</span>
+        <span>Type and components from <a href="https://design.how/systems/glaze" target="_blank" rel="noopener">Glaze</a> by design.how, MIT licence</span>
+        <label class="switch inspect-sw" title="Shift + I">
+          <input type="checkbox" role="switch" data-inspect-toggle />
+          <span class="sw-track" aria-hidden="true"></span>
+          <span>Inspect mode</span>
+          <span class="sw-k" aria-hidden="true"><kbd class="kbd sym">⇧</kbd><kbd class="kbd">I</kbd></span>
+        </label>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="cmdk" aria-label="Search the course">
+    <div class="cmdk-shell">
+      <div class="cmdk-panel">
+        <div class="cmdk-in">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search lessons, modules and tools" data-cmdk-input />
+          <kbd class="kbd">Esc</kbd>
+        </div>
+        <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results" data-cmdk-list></div>
+      </div>
+      <div class="cmdk-foot"><span><kbd class="kbd sym">↑</kbd><kbd class="kbd sym">↓</kbd> move</span><span><kbd class="kbd sym">↵</kbd> open</span><span class="cmdk-count" data-cmdk-count></span></div>
+    </div>
+  </dialog>
+
+  <dialog class="player" aria-labelledby="pl-title">
+    <div class="pl-shell">
+      <div class="pl-video"><video controls playsinline></video></div>
+      <div class="pl-side">
+        <div class="pl-top"><p class="pl-meta" data-p-meta></p><button type="button" class="icon-btn" data-close aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+        <h2 id="pl-title" data-p-title></h2>
+        <div class="pl-ch" data-p-chapters></div>
+        <a class="btn btn-flat btn-sm" href="course.html#free">All 28 free lessons</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <dialog class="reader" aria-labelledby="rd-title">
+    <div class="rd-in">
+      <div class="rd-top">
+        <p class="rd-k" data-rd-meta></p>
+        <button type="button" class="icon-btn" data-close aria-label="Close the lesson"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+      <article class="rd-doc">
+        <h2 id="rd-title" data-rd-title></h2>
+        <div class="rd-body" data-rd-body><p class="rd-wait">Loading the lesson…</p></div>
+        <div class="rd-end" data-rd-end></div>
+      </article>
+    </div>
+  </dialog>
+
+  <script src="assets/site.js?v=b6463d15" defer></script>
+</body>
+</html>

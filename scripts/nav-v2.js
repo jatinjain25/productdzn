@@ -3,9 +3,12 @@
   Pages v2 (2026-12-09): Jobs and Pricing have pages of their own. This rewrites, on every page:
 
     - the top nav and the menu, from one template: Course, Jobs, Toolkit, UI library, Pricing
-      (the menu adds Free lessons and Sign in). The page you're on gets aria-current; a lesson counts as Course.
+      (the menu adds Free lessons and Sign in). The page you're on gets aria-current; a lesson or a phase page
+      counts as Course.
     - the links that pointed at the old sections: index.html#price -> pricing.html, course.html#jobs -> jobs.html,
       index.html#faq-can-i-get-a-refund -> pricing.html#faq-can-i-get-a-refund (the course's JSON-LD offers too).
+    - the links into the course, which is in pages now: course.html#module-N, #phase-N and #lesson-X-Y go to the
+      phase's own page (phase-P.html#module-N, phase-N.html, phase-P.html#lesson-X-Y).
     - on lesson pages, data-ph (the phase colour) on the page and on each module in the list on the left.
 
   Safe to run again: a page already done comes out the same. Run it after the page generator rebuilds the pages,
@@ -26,6 +29,7 @@ const NAV = [
   ["pricing.html", "Pricing", "pricing"],
 ];
 const CURRENT = { "course.html": "course", "jobs.html": "jobs", "toolkit.html": "toolkit", "ui-library.html": "ui", "pricing.html": "pricing" };
+for (let n = 1; n <= 6; n++) CURRENT[`phase-${n}.html`] = "course"; // the six phase pages are part of the course
 
 // phase of each module, from the course page's own "Phase 1 of 6 · Modules 1–2" lines
 const phaseOf = {};
@@ -57,7 +61,11 @@ for (const file of [...top, ...lessons]) {
   s = once(s, /<nav class="wrap" aria-label="Menu">[\s\S]*?<\/nav>/, menu, file, "menu");
   s = s.replace(/index\.html#price(?=["'])/g, "pricing.html")
     .replace(/course\.html#jobs(?=["'])/g, "jobs.html")
-    .replace(/index\.html#faq-can-i-get-a-refund(?=["'])/g, "pricing.html#faq-can-i-get-a-refund");
+    .replace(/index\.html#faq-can-i-get-a-refund(?=["'])/g, "pricing.html#faq-can-i-get-a-refund")
+    // the course is in pages now: a module, a phase or a lesson lives on its phase's page
+    .replace(/course\.html#module-(\d+)(?=["'])/g, (_, n) => `phase-${phaseOf[n]}.html#module-${n}`)
+    .replace(/course\.html#phase-(\d)(?=["'])/g, (_, n) => `phase-${n}.html`)
+    .replace(/course\.html#lesson-(\d+)-(\d+)(?=["'])/g, (_, m, l) => `phase-${phaseOf[m]}.html#lesson-${m}-${l}`);
 
   if (isLesson) {
     const mod = +(/^lessons\/(\d+)-/.exec(file) || [])[1];
