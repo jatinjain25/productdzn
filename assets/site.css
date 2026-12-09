@@ -1476,15 +1476,15 @@ a.btn[href$="#price"]::before, a.btn[href$="#price"]::after { display: none; }
 .get-life .get-who { background: var(--violet); color: #fff; }
 
 /* =====================================================================
-   Site scale (2026-12-08): on laptops and up the whole site is drawn at 75%, the size the founder picked
-   (their screenshot of the home page at 75% browser zoom). Phones and tablets keep 100%.
+   Site scale (2026-12-09): on laptops and up the whole site is drawn at 86.25%, the size in the founder's
+   screenshot of 9 Dec (75% at 115% browser zoom). Phones and tablets keep 100%.
    ===================================================================== */
 :root { --zoom: 1; }
 @media (min-width: 1024px) {
-  :root { --zoom: .75; }
-  html { zoom: .75; }
+  :root { --zoom: .8625; }
+  html { zoom: .8625; }
   /* Under zoom, vh, dvh and vw shrink with the page, so anything sized by the screen is scaled back up
-     to fill it, as it would at 75% browser zoom. */
+     to fill it, as it would at the same browser zoom. */
   :root { --hero-size: clamp(54px, calc(10vw / var(--zoom)), 150px); }
   .hero { padding-top: clamp(88px, calc(13vh / var(--zoom)), 150px); }
   .cmdk { inset: calc(11vh / var(--zoom)) 0 auto; }
