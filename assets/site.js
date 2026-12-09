@@ -739,7 +739,6 @@ const atRoot = (u) => (/^(https?:|\/|#|mailto:)/.test(u) ? u : SITE_ROOT + u);
 
   const card = (j, i) => {
     const li = el("li", "jt-card");
-    li.dataset.c = String((i % 6) + 1);
     const top = el("div", "jt-top");
     top.append(el("span", "jt-rank", String(i + 1).padStart(2, "0")));
     if (typeof j.logo === "string" && /^assets\/jobs\/[a-z0-9.-]+\.png$/.test(j.logo)) {

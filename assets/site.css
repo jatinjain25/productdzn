@@ -1484,55 +1484,6 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
 .ico-l { display: inline-block; flex: none; width: 1em; height: 1em; }
 .mono-k { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
 
-/* ---------- home: the six phases as folders ---------- */
-.pcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 36px; }
-.pcard { position: relative; display: flex; flex-direction: column; padding: 22px 22px 18px; border-radius: 22px; background: var(--ph); transition: transform .2s var(--ease), box-shadow .2s; }
-.pcard:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(10 10 10 / .35); }
-.pc-cover { position: relative; display: grid; grid-template-rows: auto 1fr; width: min(72%, 240px); aspect-ratio: 2 / 1; margin: 4px 0 22px; padding: 14px 16px; border-radius: 6px 12px 12px 12px; background: var(--ph-wash); color: var(--ph-deep); box-shadow: inset 0 0 0 1px rgb(10 10 10 / .08), 6px 6px 0 -1px rgb(255 255 255 / .35); }
-/* the folder's tab, and a second sheet behind it */
-.pc-cover::before { content: ""; position: absolute; top: 14px; right: -12px; width: 12px; height: 36%; border-radius: 0 8px 8px 0; background: var(--ph-wash); box-shadow: inset -1px 0 0 rgb(10 10 10 / .08), inset 0 1px 0 rgb(10 10 10 / .08), inset 0 -1px 0 rgb(10 10 10 / .08); }
-.pc-k { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.pc-cover .ico-l { align-self: end; width: 44px; height: 44px; --duo-o: .28; }
-.pcard h3 { font-size: 22px; letter-spacing: -0.03em; }
-.pc-sum { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
-.pc-mods { display: grid; gap: 7px; margin: 16px 0 18px; font-size: 14.5px; line-height: 1.4; color: var(--text-1); }
-.pc-mods li { position: relative; padding-left: 18px; }
-.pc-mods li::before { content: "+"; position: absolute; left: 1px; top: 0; font: 400 15px/1.3 var(--mono); color: var(--ph-deep); }
-.pc-mods b { font-weight: 600; color: var(--ink); }
-.pc-mods span { display: block; margin-top: 1px; font-size: 13.5px; color: var(--text-2); }
-.pc-meta { align-self: flex-start; margin-top: auto; padding: 7px 11px; border-radius: var(--r-pill); background: rgb(255 255 255 / .6); font: 500 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
-.pc-meta b { font-weight: 600; color: var(--ink); }
-.pc-open { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
-.pc-open svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
-.pc-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.pcard:hover .pc-open svg { transform: translateX(3px); }
-.pcard:has(.pc-open:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
-.pc-open:focus-visible { outline: none; }
-.home-course-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-
-/* ---------- home: what you ship, who it's for ---------- */
-.ship-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-.ship-cards li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 24px; border: 0; border-radius: 20px; background: var(--ph-wash); }
-.ship-cards li::before { content: none; }
-.ship-cards .ship-i { position: static; display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; padding: 11px; border-radius: 14px; background: var(--ph); color: var(--ph-deep); --duo-o: .3; }
-.ship-cards h3 { font-size: 19px; }
-.ship-cards p { margin: 0; font-size: 15.5px; color: var(--text-2); }
-.ship-cards .tag { margin-top: auto; padding-top: 0; }
-.ship-cards li > p { flex: 1; }
-.who-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-.who-cards li { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 0; border-radius: 20px; background: var(--ph-wash); color: var(--text-2); }
-.who-cards li .ico-l { width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: var(--ph); color: var(--ph-deep); --duo-o: .3; }
-.who-cards p { font-size: 16px; line-height: 1.55; }
-#ship .sec-head, #who .sec-head { margin-bottom: 28px; }
-
-/* ---------- home: the pricing teaser ---------- */
-.pteaser { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding: 44px; border-radius: 28px; background: var(--ph); }
-.pteaser h2 { font-size: clamp(36px, 4.4vw, 56px); letter-spacing: -0.05em; line-height: 1.02; }
-.pteaser .lead { margin-top: 12px; }
-.pt-chips { display: grid; gap: 8px; }
-.pt-chips li { display: flex; align-items: baseline; gap: 10px; padding: 14px 18px; border-radius: 16px; background: rgb(255 255 255 / .62); font-size: 16px; color: var(--text-2); }
-.pt-chips b { font-size: 30px; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.pteaser .cta-row { grid-column: 1 / -1; margin-top: 0; }
 
 
 /* ---------- course page ---------- */
@@ -1740,9 +1691,6 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
   .cur-sec .cur { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 980px) {
-  .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .who-cards { grid-template-columns: minmax(0, 1fr); }
-  .pteaser { grid-template-columns: minmax(0, 1fr); padding: 32px; }
   .cp-hero { grid-template-columns: minmax(0, 1fr); }
   .cp-cover { width: 190px; }
   .pp-life { grid-template-columns: minmax(0, 1fr); padding: 30px; }
@@ -1752,9 +1700,8 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
   .apply-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .pcards, .ship-cards, .cs-tiles, .cur-links, .apply-steps { grid-template-columns: minmax(0, 1fr); }
+  .cs-tiles, .cur-links, .apply-steps { grid-template-columns: minmax(0, 1fr); }
   .cur-body[data-view="grid"] .lessons { grid-template-columns: minmax(0, 1fr); }
-  .pteaser { padding: 26px 20px; border-radius: 22px; }
   .phase .phase-head { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; }
   .phase .phase-head > :not(.ph-tile) { grid-column: 1; }
   .phase .ph-tile { grid-row: auto; width: 52px; height: 52px; margin-bottom: 14px; }
@@ -1779,6 +1726,7 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
    Black, white and greys. Cards are white with a hairline, icons are ink with no tile of colour behind them,
    company logos keep their own colours on white, and the only colour left is green on the buttons that take
    payment (the founder's rule from 8 Dec). The founder's blue, violet and teal touches go to ink as well.
+   One exception, asked for the same day: the six course cards on the home page keep their colours (see below).
    ===================================================================== */
 :root {
   --blue: var(--ink); --violet: var(--ink); --teal: var(--ink); --teal-text: var(--ink); --focus: rgb(10 10 10 / .8);
@@ -1793,7 +1741,7 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
 ::selection { background: rgb(10 10 10 / .12); color: var(--ink); }
 
 /* cards: white, a hairline, a grey wash on hover */
-.pcard, .ship-cards li, .who-cards li, .pteaser, .phase .phase-head, .cs-tile, .cur-body[data-view="grid"] .la,
+.phase .phase-head, .cs-tile, .cur-body[data-view="grid"] .la,
 .cur-body[data-view="list"] .lessons, .cur-links a, .pp-life, .pp-row, .getgrid li, .jt-card, .apply-steps li, .jcard {
   background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
 .cs-tile:hover, .cur-body[data-view="grid"] .la:hover, .cur-links a:hover { background: var(--wash); }
@@ -1801,14 +1749,10 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
 .jt-card.is-skel { background: var(--wash); box-shadow: none; }
 
 /* icon tiles: no fill, a hairline, an ink icon */
-.pc-cover, .pc-cover::before, .ship-cards .ship-i, .who-cards li .ico-l, .phase .ph-tile, .mod-i, .cs-tile .cs-i, .cur-links .ico-l, .apply-steps li::before {
+.phase .ph-tile, .mod-i, .cs-tile .cs-i, .cur-links .ico-l, .apply-steps li::before {
   background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-control); --duo-o: .12; }
-.pc-mods li::before { color: var(--text-3); }
-.pc-meta, .pt-chips li { background: var(--wash); }
 .oc-i, .ico-l { --duo-o: .12; }
 
-/* the hero is plain white again (the pastel wash and the six dots are gone) */
-.ph-dots { display: none; }
 .eyebrow .dot { background: var(--ink); }
 
 /* small marks */
@@ -1845,6 +1789,8 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
 .jt-date .ico-l { color: var(--text-3); }
 .jt-rank { color: var(--text-3); }
 .jt-mono { background: var(--field); color: var(--ink); }
+/* logos sit plain on white: no padding, so app icons don't become a tile inside a tile, and a hairline round the edge */
+.jt-logo, .jc-logo { padding: 0; border: 0; border-radius: 10px; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px var(--line); }
 .jt-facts li { background: none; box-shadow: inset 0 0 0 1px var(--line); }
 .jt-facts .ico-l { color: var(--text-3); }
 .jcard .jc-asks li::before { background: var(--ink); }
@@ -1853,6 +1799,46 @@ a.btn[href$="#price"]::before, a.btn[href$="pricing.html"]::before, a.btn[href$=
 a.btn[href$="pricing.html"]:not(.btn-buy) { color: var(--text-1); background-color: var(--paper); background-image: none; font-weight: 500; box-shadow: 0 0 0 1px var(--line-control); }
 @media (hover: hover) { a.btn[href$="pricing.html"]:not(.btn-buy):hover { color: var(--ink); background-color: var(--paper); box-shadow: 0 0 0 1px var(--line-strong); } }
 a.btn[href$="pricing.html"]:not(.btn-buy):focus-visible { outline: 2px solid var(--ink); }
+
+/* =====================================================================
+   Course cards (2026-12-09, last): the one place on the site where colour stays. Asked for on 9 Dec, after the
+   black and white pass: "keep the colour of the cards… make it look very very clean and crisp", and not
+   Fanout's folders. One solid pastel per phase, with nothing on it but the phase's icon, a round arrow, the
+   title, one line, its modules and the lesson count (after Apple and Notion's colour tiles, Stripe's corner
+   arrow and Brilliant's plain topic lists). The colours have their own names, so they can't leak anywhere else.
+   Contrast: ink on every pastel 12.9 : 1 or more, each deep shade 5.2 : 1 or more, 74% ink 7 : 1 or more.
+   ===================================================================== */
+:root {
+  --cc-1: #f2d4cf; --cc-1-deep: #8e3426;   /* blush:  Design foundations */
+  --cc-2: #cfd8c4; --cc-2-deep: #3b5428;   /* sage:   AI foundations */
+  --cc-3: #f3e3a6; --cc-3-deep: #6e5200;   /* butter: Discover and define */
+  --cc-4: #c9d7ec; --cc-4-deep: #284a80;   /* powder: Design AI experiences */
+  --cc-5: #a9dad6; --cc-5-deep: #135a54;   /* aqua:   Build and test */
+  --cc-6: #dccff2; --cc-6-deep: #553797;   /* lilac:  Prove it and get hired */
+}
+.cc[data-cc="1"] { --cc: var(--cc-1); --cc-deep: var(--cc-1-deep); }
+.cc[data-cc="2"] { --cc: var(--cc-2); --cc-deep: var(--cc-2-deep); }
+.cc[data-cc="3"] { --cc: var(--cc-3); --cc-deep: var(--cc-3-deep); }
+.cc[data-cc="4"] { --cc: var(--cc-4); --cc-deep: var(--cc-4-deep); }
+.cc[data-cc="5"] { --cc: var(--cc-5); --cc-deep: var(--cc-5-deep); }
+.cc[data-cc="6"] { --cc: var(--cc-6); --cc-deep: var(--cc-6-deep); }
+.ccards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 36px; }
+.cc > a { --text-2: rgb(10 10 10 / .74); display: flex; flex-direction: column; height: 100%; padding: 26px 26px 24px; border-radius: 20px; background: var(--cc); color: var(--ink); text-decoration: none; transition: background-color .2s var(--ease); }
+.cc > a:hover { background: color-mix(in srgb, var(--cc) 93%, #0a0a0a); }
+.cc > a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.cc-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.cc-top .ico-l { width: 34px; height: 34px; color: var(--cc-deep); --duo-o: .16; }
+.cc-go { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .6); color: var(--cc-deep); transition: background-color .2s var(--ease), color .2s var(--ease); }
+.cc-go svg { width: 15px; height: 15px; transition: transform .2s var(--ease); }
+.cc > a:hover .cc-go { background: var(--ink); color: #fff; }
+.cc > a:hover .cc-go svg { transform: translateX(1px); }
+.cc-k { margin-top: 44px; font: 500 12.5px/1 var(--mono); color: var(--cc-deep); }
+.cc h3 { margin-top: 10px; font-size: 23px; line-height: 1.15; letter-spacing: -0.035em; }
+.cc-s { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.cc-m { display: grid; gap: 7px; margin: 20px 0 22px; padding-top: 18px; border-top: 1px solid rgb(10 10 10 / .12); font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+.cc-f { margin-top: auto; font-size: 13.5px; color: var(--text-2); }
+@media (max-width: 980px) { .ccards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ccards { grid-template-columns: minmax(0, 1fr); } .cc > a { padding: 22px 22px 20px; } .cc-k { margin-top: 28px; } }
 
 /* =====================================================================
    Site scale (2026-12-09): on laptops and up the whole site is drawn at 86.25%, the size in the founder's

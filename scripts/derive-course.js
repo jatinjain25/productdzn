@@ -2,7 +2,7 @@
 /*
   Builds three blocks from the course itself, so they never drift from it:
 
-    index.html   <!-- derived:home-phases -->       the six phase cards on the home page
+    index.html   <!-- derived:home-phases -->       the six coloured course cards on the home page
     course.html  <!-- derived:course-tree -->       the curriculum tree on the left of the course page
     course.html  <!-- derived:course-structure -->  the "Curriculum structure" grid of module tiles
 
@@ -87,14 +87,14 @@ for (const p of phases) {
 
 /* ---------- the three blocks ---------- */
 const homePhases = phases.map((p) => `
-        <li class="pcard" data-ph="${p.n}">
-          <div class="pc-cover" aria-hidden="true"><span class="pc-k">Phase ${pad(p.n)}</span>${icon(`ph-${p.n}`)}</div>
+        <li class="cc" data-cc="${p.n}"><a href="course.html#phase-${p.n}">
+          <span class="cc-top">${icon(`ph-${p.n}`)}<span class="cc-go">${ARROW}</span></span>
+          <span class="cc-k">Phase ${pad(p.n)}</span>
           <h3>${esc(p.title)}</h3>
-          <p class="pc-sum">${esc(COPY.phases[p.n])}</p>
-          <ul class="pc-mods">${p.mods.map((m) => `<li><b>${esc(m.t)}</b><span>${esc(COPY.covers[m.n])}</span></li>`).join("")}</ul>
-          <p class="pc-meta"><b>${p.mods.length}</b> modules · <b>${p.lessons}</b> lessons · <b>${p.free}</b> free</p>
-          <a class="pc-open" href="course.html#phase-${p.n}">Open phase<span class="sr-only"> ${p.n}, ${esc(p.title)}</span>${ARROW}</a>
-        </li>`).join("") + "\n        ";
+          <p class="cc-s">${esc(COPY.phases[p.n])}</p>
+          <ul class="cc-m">${p.mods.map((m) => `<li>${esc(m.t)}</li>`).join("")}</ul>
+          <span class="cc-f">${p.lessons} lessons · ${p.free} free</span>
+        </a></li>`).join("") + "\n        ";
 
 const courseTree = phases.map((p) => `
             <li data-ph="${p.n}"><details open>
