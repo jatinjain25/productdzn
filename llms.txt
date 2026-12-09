@@ -14,7 +14,9 @@
 - Plans: Monthly, $15 a month, or Quarterly, $30 every 3 months (the course); or Lifetime, $139 once (the course, the AI toolkit and the UI library); refunds within 2 days of payment
 
 ## Pages
-- [Home](https://productdzn.com/): what the course teaches, what you ship, who it is for, reviews, pricing and questions
-- [Course](https://productdzn.com/course.html): the full curriculum (every phase, module and lesson, with its written part; free lessons play and open in full), real AI product design job posts and the lessons for each skill, pricing and questions
+- [Home](https://productdzn.com/): what the course teaches, phase by phase, what you ship, who it is for, reviews, the plans in brief and questions
+- [Course](https://productdzn.com/course.html): the full curriculum (every phase, module and lesson, with its written part; free lessons play and open in full) and questions about the course
+- [Pricing](https://productdzn.com/pricing.html): the three plans, what each includes, reviews, and questions about paying and refunds
+- [Jobs](https://productdzn.com/jobs.html): today’s top 10 product design jobs at AI-product companies, read from their own job boards with salary and a link to apply; how to apply; real AI product design job posts and the lessons for each skill
 - [AI toolkit](https://productdzn.com/toolkit.html): Claude skills and prompts for product design work, some free to download
 - [UI library](https://productdzn.com/ui-library.html): animated components and UI pieces for a designer's portfolio site
